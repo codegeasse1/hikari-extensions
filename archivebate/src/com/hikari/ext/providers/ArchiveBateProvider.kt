@@ -83,7 +83,7 @@ class ArchiveBateProvider : HikariProvider {
     private fun isCommunity(path: String) = path.startsWith("community/")
 
     override suspend fun getCatalog(catalog: HikariCatalog, page: Int): List<HikariMedia> {
-        val path = catalog.rawType.trim().trim('/')
+        val path = catalog.rawType.trim().trim { it == '/' }
         if (path.isBlank()) return emptyList()
         return if (isCommunity(path)) {
             val url = if (page <= 1) "$BASE/$path" else "$BASE/$path?page=$page"
@@ -121,7 +121,7 @@ class ArchiveBateProvider : HikariProvider {
     }
 
     override suspend fun getMeta(media: HikariMedia): HikariMedia {
-        val page = getCachedSmart("$BASE/${media.id.trimStart('/')}") ?: return media
+        val page = getCachedSmart("$BASE/${media.id.trimStart { it == '/' }}") ?: return media
         val title = Regex("""<title>([^<]+)</title>""").find(page)?.groupValues?.get(1)
             ?.replace(Regex("""\s*-\s*Archivebate\s*$"""), "")?.trim()
             ?.takeIf { it.isNotBlank() }
@@ -134,7 +134,7 @@ class ArchiveBateProvider : HikariProvider {
     }
 
     override suspend fun getStreams(media: HikariMedia, episode: HikariEpisode?): List<HikariStream> {
-        val pageUrl = "$BASE/${media.id.trimStart('/')}"
+        val pageUrl = "$BASE/${media.id.trimStart { it == '/' }}"
         val page = HikariNet.getStringSmart(pageUrl, pageHeaders) ?: return emptyList()
         val iframe = Regex("""<iframe[^>]*src="([^"]*(?:playmogo|dood|stream|embed|video|uqload|abstream)[^"]*)"""")
             .find(page)?.groupValues?.get(1)
