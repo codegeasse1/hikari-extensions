@@ -82,7 +82,7 @@ class LiveCamRipsProvider : HikariProvider {
     }
 
     override suspend fun getCatalog(catalog: HikariCatalog, page: Int): List<HikariMedia> {
-        val path = catalog.rawType.trim().trim('/')
+        val path = catalog.rawType.trim().trim { it == '/' }
         val base = if (path.isBlank()) BASE else "$BASE/$path"
         val url = if (page <= 1) {
             if (path.isBlank()) "$BASE/" else base
