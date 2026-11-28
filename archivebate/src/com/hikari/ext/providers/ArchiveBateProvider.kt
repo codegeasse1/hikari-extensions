@@ -25,6 +25,9 @@ import java.net.URLEncoder
  * Watch pages (`/u/watch/<id>`) embed the file host (playmogo/dood …) in an
  * iframe; streams are captured in a real WebView
  * ([HikariNet.resolveWithWebView]) with a direct iframe-HTML fallback.
+ * The file hosts play a ~9s VAST preroll before the feature and the WebView
+ * sees the ad's file request first, so captured URLs are filtered through
+ * [pickFeatureUrls] (ad hosts) before being returned.
  *
  * Search scans the first pages of the community feed client-side (the site's
  * own search box is a JS bundle with no stable HTTP endpoint).
@@ -35,7 +38,7 @@ class ArchiveBateProvider : HikariProvider {
     override val name = "ArchiveBate"
     override val mainUrl = "https://archivebate.com"
     override val description = "Webcam archive — Chaturbate, Stripchat, Camsoda, BongaCams and more, plus community uploads. Home rows per platform with direct streams."
-    override val version = 1
+    override val version = 2
     override val tvTypes = setOf(HikariMediaType.MOVIE)
 
     override suspend fun getEpisodes(media: HikariMedia): List<HikariEpisode>? = null
@@ -48,6 +51,13 @@ class ArchiveBateProvider : HikariProvider {
     companion object {
         private const val BASE = "https://archivebate.com"
         private const val CACHE_TTL_MS = 300_000L
+
+        /** Substrings identifying VAST/preroll ad file URLs (never the feature). */
+        private val AD_MARKERS = listOf(
+            "vast", "ima3", "imasdk", "doubleclick", "googlesyndication",
+            "googleads", "adservice", "adserver", "vasttag",
+            "preroll", "midroll", "postroll",
+        )
 
         private val htmlCache = HashMap<String, Pair<Long, String>>()
         private val cacheMutex = Mutex()
@@ -139,23 +149,16 @@ class ArchiveBateProvider : HikariProvider {
         val iframe = Regex("""<iframe[^>]*src="([^"]*(?:playmogo|dood|stream|embed|video|uqload|abstream)[^"]*)"""")
             .find(page)?.groupValues?.get(1)
             ?: Regex("""<iframe[^>]*src="([^"]+)"""").find(page)?.groupValues?.get(1)
+        val ref = if (iframe?.startsWith("http") == true) iframe else pageUrl
         val capture = Regex("""https?://[^"'\s<>]+\.(?:m3u8|mp4)[^"'\s<>]*""")
+        // Capture for a full minute: the ~9s preroll fires first, the feature's
+        // own file request only fires after it, then ad URLs are filtered out.
         val found = runCatching {
-            HikariNet.resolveWithWebView(pageUrl, capture, timeoutMs = 45_000)
-        }.getOrDefault(emptyList())
-        if (found.isNotEmpty()) {
-            val ref = if (iframe?.startsWith("http") == true) iframe else pageUrl
-            return found.map {
-                HikariStream(
-                    name = if (it.url.contains(".m3u8")) "HLS" else "MP4",
-                    url = it.url,
-                    headers = mapOf(
-                        "Referer" to ref,
-                        "User-Agent" to HikariNet.browserHeaders.getValue("User-Agent"),
-                    ),
-                    isM3u8 = it.url.contains(".m3u8"),
-                )
-            }
+            HikariNet.resolveWithWebView(pageUrl, capture, timeoutMs = 60_000)
+        }.getOrDefault(emptyList()).map { it.url }.distinct()
+        val real = pickFeatureUrls(found)
+        if (real.isNotEmpty()) {
+            return real.map { toStream(it, ref) }
         }
         if (iframe.isNullOrBlank()) return emptyList()
         val iframeUrl = if (iframe.startsWith("http")) iframe else "$BASE$iframe"
@@ -164,14 +167,34 @@ class ArchiveBateProvider : HikariProvider {
         Regex("""https?://[^"'\s<>\\]+\.(?:m3u8|mp4)[^"'\s<>\\]*""").findAll(player).forEach {
             urls += it.value.replace("\\/", "/")
         }
-        return urls.map {
-            HikariStream(
-                name = if (it.contains(".m3u8")) "HLS" else "MP4",
-                url = it,
-                headers = mapOf("Referer" to iframeUrl),
-                isM3u8 = it.contains(".m3u8"),
-            )
-        }
+        return pickFeatureUrls(urls.toList()).map { toStream(it, iframeUrl) }
+    }
+
+    private fun toStream(url: String, referer: String) = HikariStream(
+        name = if (url.contains(".m3u8")) "HLS" else "MP4",
+        url = url,
+        headers = mapOf(
+            "Referer" to referer,
+            "User-Agent" to HikariNet.browserHeaders.getValue("User-Agent"),
+        ),
+        isM3u8 = url.contains(".m3u8"),
+    )
+
+    /** True for VAST/preroll ad file URLs (third-party ad hosts). */
+    private fun isAdUrl(url: String): Boolean {
+        val u = url.lowercase()
+        return AD_MARKERS.any { it in u }
+    }
+
+    /**
+     * Drop ad/preroll URLs from WebView captures. If every captured URL looks
+     * like an ad (feature request never fired), keep the list as-is so the
+     * previous behavior is preserved instead of returning nothing.
+     */
+    private fun pickFeatureUrls(urls: List<String>): List<String> {
+        if (urls.isEmpty()) return emptyList()
+        val content = urls.filterNot(::isAdUrl)
+        return if (content.isNotEmpty()) content else urls
     }
 
     // ------------------------------------------------------------------
