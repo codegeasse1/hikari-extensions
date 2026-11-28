@@ -67,6 +67,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          shopt -s nullglob # optional globs (native-cs3/*.cs3) expand to nothing instead of failing gh
           if gh release view continuous --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release upload continuous *.hiki *.jar native-cs3/*.cs3 repo.json repo-desktop.json --repo "$GITHUB_REPOSITORY" --clobber
           else
