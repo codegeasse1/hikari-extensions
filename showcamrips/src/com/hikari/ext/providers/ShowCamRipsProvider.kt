@@ -79,7 +79,7 @@ class ShowCamRipsProvider : HikariProvider {
     }
 
     override suspend fun getCatalog(catalog: HikariCatalog, page: Int): List<HikariMedia> {
-        val base = "$BASE/${catalog.rawType.trimStart('/')}"
+        val base = "$BASE/${catalog.rawType.trimStart { it == '/' }}"
         val url = if (page <= 1) base else "$base${page}-pg/"
         return parseGrid(getCached(url) ?: return emptyList())
     }
@@ -97,7 +97,7 @@ class ShowCamRipsProvider : HikariProvider {
     }
 
     override suspend fun getMeta(media: HikariMedia): HikariMedia {
-        val page = getCached("$BASE/${media.id.trimStart('/')}") ?: return media
+        val page = getCached("$BASE/${media.id.trimStart { it == '/' }}") ?: return media
         val h1 = Regex("""<div class="h"><h1>([^<]+)</h1>""").find(page)?.groupValues?.get(1)?.trim()
         val model = Regex("""/model/en/([^/]+)/""").find(page)?.groupValues?.get(1)?.replace("_", " ")?.trim()
         val site = Regex("""/site/en/([^/]+)/""").find(page)?.groupValues?.get(1)?.trim()
@@ -117,7 +117,7 @@ class ShowCamRipsProvider : HikariProvider {
     }
 
     override suspend fun getStreams(media: HikariMedia, episode: HikariEpisode?): List<HikariStream> {
-        val pageUrl = "$BASE/${media.id.trimStart('/')}"
+        val pageUrl = "$BASE/${media.id.trimStart { it == '/' }}"
         val page = HikariNet.getStringSmart(pageUrl, pageHeaders) ?: return emptyList()
         val iframe = Regex("""<iframe[^>]*id="videomoi"[^>]*src="([^"]+)"""").find(page)?.groupValues?.get(1)
             ?: Regex("""<iframe[^>]*src="([^"]*loading_video\.php[^"]*)"""").find(page)?.groupValues?.get(1)
