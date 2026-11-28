@@ -1,0 +1,6 @@
+{
+  "name": "ArchiveBate",
+  "version": 1,
+  "mainClass": "com.hikari.ext.providers.ArchiveBateProvider",
+  "tvTypes": ["movie"]
+}
