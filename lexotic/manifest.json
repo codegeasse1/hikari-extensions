@@ -1,0 +1,6 @@
+{
+  "name": "Lexotic",
+  "version": 1,
+  "mainClass": "com.hikari.ext.providers.LexoticProvider",
+  "tvTypes": ["movie"]
+}
