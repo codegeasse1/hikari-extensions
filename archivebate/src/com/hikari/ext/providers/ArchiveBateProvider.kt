@@ -11,6 +11,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import java.net.HttpURLConnection
 import java.net.URLEncoder
 import org.json.JSONObject
@@ -43,7 +44,7 @@ class ArchiveBateProvider : HikariProvider {
     override val name = "ArchiveBate"
     override val mainUrl = "https://archivebate.com"
     override val description = "Webcam archive — Chaturbate, Stripchat, Camsoda, BongaCams and more, plus community uploads. Home rows per platform with direct streams."
-    override val version = 3
+    override val version = 4
     override val tvTypes = setOf(HikariMediaType.MOVIE)
 
     override suspend fun getEpisodes(media: HikariMedia): List<HikariEpisode>? = null
@@ -207,9 +208,11 @@ class ArchiveBateProvider : HikariProvider {
         for (u in collectMediaUrls(html)) {
             if (!isAdUrl(u)) add(u, "Direct", if (u.contains(".m3u8")) "HLS" else "MP4", u.contains(".m3u8"), pageUrl)
         }
-        // 2. every embedded server (Dood, Dailymotion, Uqload, …).
+        // 2. every embedded server (Dood, Dailymotion, Uqload, …), static only.
+        val tried = LinkedHashSet<String>()
         for ((i, src) in collectIframes(html).withIndex()) {
             val iframeUrl = resolveUrl(src, pageUrl) ?: continue
+            tried += iframeUrl
             val server = serverName(iframeUrl, i)
             for (hit in resolveServer(iframeUrl, pageUrl)) {
                 add(hit.url, server, hit.label, hit.isM3u8, iframeUrl)
@@ -227,16 +230,37 @@ class ArchiveBateProvider : HikariProvider {
                 return rankStreams(out)
             }
         }
-        // 3. last resort: capture what the page's player requests.
+        // 3. network capture, hard-bounded so a stuck player can never hang this.
         val capture = Regex("""https?://[^"'\s<>]+\.(?:m3u8|mp4)[^"'\s<>]*""")
-        val found = runCatching {
-            HikariNet.resolveWithWebView(pageUrl, capture, timeoutMs = 60_000)
-        }.getOrDefault(emptyList()).map { it.url }.distinct()
+        val found = withTimeoutOrNull(50_000) {
+            runCatching {
+                HikariNet.resolveWithWebView(pageUrl, capture, timeoutMs = 45_000)
+            }.getOrDefault(emptyList())
+        }.orEmpty().map { it.url }.distinct()
         for (u in found) {
             if (!isAdUrl(u)) add(u, "Server", if (u.contains(".m3u8")) "HLS" else "MP4", u.contains(".m3u8"), pageUrl)
         }
         if (out.isNotEmpty()) return rankStreams(out)
-        // 4. only ads were captured: return them rather than nothing.
+        // 4. rendered page LAST: JS-injected players surface here; the DOM
+        // <video> holds the feature URL even while a preroll plays.
+        val renderedNew = withTimeoutOrNull(35_000) {
+            runCatching { HikariNet.getStringRendered(pageUrl, 30_000) }.getOrNull()
+        }
+        if (!renderedNew.isNullOrBlank()) {
+            for (u in collectMediaUrls(renderedNew)) {
+                if (!isAdUrl(u)) add(u, "Direct", if (u.contains(".m3u8")) "HLS" else "MP4", u.contains(".m3u8"), pageUrl)
+            }
+            var j = tried.size
+            for (src in collectIframes(renderedNew)) {
+                val iframeUrl = resolveUrl(src, pageUrl) ?: continue
+                if (!tried.add(iframeUrl)) continue
+                for (hit in resolveRendered(iframeUrl)) {
+                    add(hit.url, serverName(iframeUrl, j++), hit.label, hit.isM3u8, iframeUrl)
+                }
+            }
+            if (out.isNotEmpty()) return rankStreams(out)
+        }
+        // 5. only ads were captured: return them rather than nothing.
         for (u in pickFeatureUrls(found)) {
             add(u, "Server", if (u.contains(".m3u8")) "HLS" else "MP4", u.contains(".m3u8"), pageUrl)
         }
@@ -308,15 +332,8 @@ class ArchiveBateProvider : HikariProvider {
                 if (via != null) return listOf(Hit(via, "MP4", false))
             }
         }
-        // Rendered DOM: the <video> element holds the feature URL even while a
-        // preroll ad plays, so this bypasses VAST ads without any ad-host luck.
-        val rendered = runCatching { HikariNet.getStringRendered(iframeUrl, 30_000) }.getOrNull()
-        if (!rendered.isNullOrBlank()) {
-            val urls = collectMediaUrls(rendered).filterNot(::isAdUrl)
-            if (urls.isNotEmpty()) {
-                return urls.map { Hit(it, if (it.contains(".m3u8")) "HLS" else "MP4", it.contains(".m3u8")) }
-            }
-        }
+        // NOTE: rendered-DOM parsing lives at the getStreams call site (last
+        // resort) so the common path never pays its cost.
         return emptyList()
     }
 
@@ -344,6 +361,15 @@ class ArchiveBateProvider : HikariProvider {
         return hits.sortedWith(
             compareBy({ it.label != "Auto" }, { -(it.label.filter { c -> c.isDigit() }.toIntOrNull() ?: 0) }),
         )
+    }
+
+    /** Rendered iframe DOM (JS-executed player): the <video> element holds the
+     * feature URL even while a preroll ad plays. Last resort only. */
+    private suspend fun resolveRendered(iframeUrl: String): List<Hit> {
+        val rendered = runCatching { HikariNet.getStringRendered(iframeUrl, 25_000) }.getOrNull()
+        if (rendered.isNullOrBlank()) return emptyList()
+        return collectMediaUrls(rendered).filterNot(::isAdUrl)
+            .map { Hit(it, if (it.contains(".m3u8")) "HLS" else "MP4", it.contains(".m3u8")) }
     }
 
     /** DoodStream static flow: /pass_md5/<token> answers with the file URL. Null when captcha-walled. */
@@ -389,7 +415,7 @@ class ArchiveBateProvider : HikariProvider {
      */
     private suspend fun rankStreams(streams: List<HikariStream>): List<HikariStream> {
         if (streams.size <= 1) return streams
-        val scored = streams.take(6).map { s ->
+        val scored = streams.take(4).map { s ->
             val d = runCatching {
                 if (s.isM3u8) probeHlsDuration(s.url, 0)
                 else probeMp4Duration(s.url, s.headers["Referer"] ?: "")
@@ -397,7 +423,7 @@ class ArchiveBateProvider : HikariProvider {
             s to d
         }
         val ordered = scored.sortedWith(compareBy({ bucket(it.second) }, { -(it.second) })).map { it.first }
-        return ordered + streams.drop(6)
+        return ordered + streams.drop(4)
     }
 
     private fun bucket(d: Double): Int = when {
@@ -443,7 +469,7 @@ class ArchiveBateProvider : HikariProvider {
     }
 
     private suspend fun probeMp4Duration(url: String, referer: String): Double {
-        val data = withContext(Dispatchers.IO) { rangeGet(url, referer, 0, 1_500_000) } ?: return -1.0
+        val data = withContext(Dispatchers.IO) { rangeGet(url, referer, 0, 1_000_000) } ?: return -1.0
         return mp4Duration(data)
     }
 
