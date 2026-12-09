@@ -1,0 +1,1646 @@
+{
+  "name": "Hikari Extensions",
+  "description": "Official .hiki extensions for Hikari.",
+  "plugins": [
+    {
+      "name": "51CG",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/51cg.hiki",
+      "version": 7,
+      "fileHash": "sha256-74f424f08066eb33d626a160727ab6d02a6aae87e3d9539ee4b8ccf057e4c05c",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "91DJU",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/91dju.hiki",
+      "version": 3,
+      "fileHash": "sha256-8290159bad44e0137fdff9d4caf89da5dceb1e2034cc7bbc08229d6a023e4229",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "AniChan",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/anichan.hiki",
+      "version": 2,
+      "fileHash": "sha256-d2358780bfceee3ec86101c1fe37656d4b254a5c9932d83c309b8d313aee6f51",
+      "tvTypes": ["series", "movie"]
+    },
+    {
+      "name": "Anidap",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/anidap.hiki",
+      "version": 2,
+      "fileHash": "sha256-afb614566bbf7f302849ef66ca72b9b733280f111a255185a7d1aa1fcf0ad548",
+      "tvTypes": ["series", "movie"]
+    },
+    {
+      "name": "AniKage",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/anikage.hiki",
+      "version": 1,
+      "fileHash": "sha256-8e90fbe012da4a24da2b2578f3c8c0626c771c5f016383897499544c2c04f870",
+      "tvTypes": ["series", "movie"]
+    },
+    {
+      "name": "AniKoto",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/anikoto.hiki",
+      "version": 2,
+      "fileHash": "sha256-666f1033e17bc25f91263bf59ff80bf588b43414cc33d43d2313b7dcf16c1d7a",
+      "tvTypes": ["series", "movie"]
+    },
+    {
+      "name": "Anime",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/anime.hiki",
+      "version": 3,
+      "fileHash": "sha256-23fd43e526fd79b3b3f80dc04e01fa6e2e5c0cee4fd2c378d9cd7f5fad01c5db",
+      "tvTypes": ["movie","tv"]
+    },
+    {
+      "name": "Anime4i",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/anime4i.hiki",
+      "version": 2,
+      "fileHash": "sha256-f575f75cfadc924a629cf399edd61546e04c443e310856d8211af9d6f9292671",
+      "tvTypes": ["series", "movie"]
+    },
+    {
+      "name": "AnimeAv1",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/animeav1.hiki",
+      "version": 1,
+      "fileHash": "sha256-b115733a572cbf162227907735c5b6f72ed3b35a52cb21eada2f238bae936f48",
+      "tvTypes": ["series", "movie"]
+    },
+    {
+      "name": "AnimeDrive",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/animedrive.hiki",
+      "version": 1,
+      "fileHash": "sha256-fddf42e501f9f543370ab3155d59eece78db9639c7227fbbdd018d55a647e55f",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "AnimeInWeb",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/animeinweb.hiki",
+      "version": 2,
+      "fileHash": "sha256-9658c3f5120a8e2c4d639c6bc860e790dcd370b785e5bf3755d00a31fad0f9c7",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "AnimeSalt",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/animesalt.hiki",
+      "version": 1,
+      "fileHash": "sha256-8648a9570605f17bd89432846854e0443718777cde3d8e0e7cdd811eedf4cec1",
+      "tvTypes": ["series", "movie"]
+    },
+    {
+      "name": "AnimeTH",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/animeth.hiki",
+      "version": 1,
+      "fileHash": "sha256-36d766bf3931258a765a42b5debcbbc2a459184520ccb39f8fbf6dd032e73ec8",
+      "tvTypes": ["series", "movie"]
+    },
+    {
+      "name": "AnimeWorldIndia",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/animeworldindia.hiki",
+      "version": 2,
+      "fileHash": "sha256-227d1a2643358aab8c9c281606ecdb50e37bc47237a3576d85617bc9eb4965c6",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "Animo",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/animo.hiki",
+      "version": 2,
+      "fileHash": "sha256-b85d9bcb76a3650c2e76e17919a2df4d3395a78802b2e0e788795f6f0feabb5a",
+      "tvTypes": ["series", "movie"]
+    },
+    {
+      "name": "AniPM",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/anipm.hiki",
+      "version": 2,
+      "fileHash": "sha256-5f17aa82a10511b131f5f590e7f211b1b0f74222181909ad71a6d2db4501e241",
+      "tvTypes": ["series", "movie"]
+    },
+    {
+      "name": "AniSuge",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/anisuge.hiki",
+      "version": 2,
+      "fileHash": "sha256-f9b449ae68df8d3bf48f9469589a9b8ca99b84cd49dae24e7941fb781c22cd46",
+      "tvTypes": ["series", "movie"]
+    },
+    {
+      "name": "AniVortex",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/anivortex.hiki",
+      "version": 1,
+      "fileHash": "sha256-808c7aca5110878e74a6ea28e29599dbdcff08144eb897ff9690620432a02242",
+      "tvTypes": ["series", "movie"]
+    },
+    {
+      "name": "AniWaves",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/aniwaves.hiki",
+      "version": 2,
+      "fileHash": "sha256-e4d10ac66302e40e2d391a83fc30964f40cbc1e18fb3cb9af54d3ffe9973c2f3",
+      "tvTypes": ["series", "movie"]
+    },
+    {
+      "name": "ArchiveBate",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/archivebate.hiki",
+      "version": 6,
+      "fileHash": "sha256-950350f03510e54afd4d2c3e28c286b2cb18d554c706d1bb3086f79eeac798aa",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "Castle TV",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/castle.hiki",
+      "version": 3,
+      "fileHash": "sha256-ebb2cd97b11bfbdb6e98e1e5236865635fc33ab6896c674c078b2f9cdebc76ea",
+      "tvTypes": ["movie", "tv"]
+    },
+    {
+      "name": "Chaturbate (Hikari)",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/chaturbate.hiki",
+      "version": 4,
+      "fileHash": "sha256-6532ac360694f88f2cc5696e9b00077b290f499438a446b7a2da725baf921b9b",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "ChikiAnimation",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/chikianimation.hiki",
+      "version": 1,
+      "fileHash": "sha256-6084ca8f388aa44731b1180cd47f655c32e473105e531b44043c50cfda4057e3",
+      "tvTypes": ["series", "movie"]
+    },
+    {
+      "name": "CineFreak",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/cinefreak.hiki",
+      "version": 1,
+      "fileHash": "sha256-4fbef100748c57e132c56dc4bde68ac5e4299971bcb18a348a86a5a35503b0fc",
+      "tvTypes": ["series", "movie"]
+    },
+    {
+      "name": "CNC Verse",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/cncverse.hiki",
+      "version": 4,
+      "fileHash": "sha256-0ba1f1cf44d4ccca7e20466c27f2d8663b4abef2d21d915fed08a26b4302e71a",
+      "tvTypes": ["movie","tv"]
+    },
+    {
+      "name": "Coflix",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/coflix.hiki",
+      "version": 1,
+      "fileHash": "sha256-3541c5641135038aa543fda6aafe815c5cca8450e8e5a12a02d3b68010799baf",
+      "tvTypes": ["series", "movie"]
+    },
+    {
+      "name": "CZSAV",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/czsav.hiki",
+      "version": 2,
+      "fileHash": "sha256-0758ed5dad844df990264ef6371ff80423e4a50e5bcf8d4f3bb386e08ac6b0e1",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "DamiTV",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/damitv.hiki",
+      "version": 2,
+      "fileHash": "sha256-5bb2c189493d6e43c2c0eec4f305e5976b08a2ac01350d39a912fe2ca1ef7cf8",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "DesiSerials",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/desiserials.hiki",
+      "version": 4,
+      "fileHash": "sha256-e442da8e6526a48dec2791786a374120788089e16ef75343b0ca15bd7b5dd8c5",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "DisneyPlus",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/disneyplus.hiki",
+      "version": 1,
+      "fileHash": "sha256-340e8bfb31ddeca8032fb13d8d49dd61a276c77ca3df08e1e7c2902493bf7fdf",
+      "tvTypes": ["series", "movie"]
+    },
+    {
+      "name": "DonghuaStream",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/donghuastream.hiki",
+      "version": 1,
+      "fileHash": "sha256-df1f3e45cdf623dd6dfe62661615d1f49458bb8cc7881e5e1fea0933c80bc687",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "DoraBash",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/dorabash.hiki",
+      "version": 1,
+      "fileHash": "sha256-c7f80a6df36b3efeaae169d4a40e002a8e88559626c080e7856fb2fead7ffa31",
+      "tvTypes": ["series", "movie"]
+    },
+    {
+      "name": "FanHaoWu",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/fanhaowu.hiki",
+      "version": 2,
+      "fileHash": "sha256-7840bda1b5ed3edd8c6cb14c02f9c7a0573ebfb304e5c9f98afb216c645e1a76",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "FkBAE",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/fkbae.hiki",
+      "version": 4,
+      "fileHash": "sha256-701fef81e7246e9f97da0551aa898c87c213a3e070127818f732220f5672e694",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "FunLove",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/funlove.hiki",
+      "version": 6,
+      "fileHash": "sha256-7ba186f1fa80ffd3d44df0cd34666c8fdf2ba386005c5501792e0c32c7b3e3b2",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "GoTaku",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/gotaku.hiki",
+      "version": 2,
+      "fileHash": "sha256-1c50c8c3389cff5276b67f8d18414804aa8dd022378bb2ac4f4cdbcb2efbb67f",
+      "tvTypes": ["series", "movie"]
+    },
+    {
+      "name": "HaiJiao",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/haijiao.hiki",
+      "version": 2,
+      "fileHash": "sha256-d97bb68b56a8248c567b02bdcc4420f1e7505ffe87199c8f0dfc498ed49a8383",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "Hanime1",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/hanime1.hiki",
+      "version": 5,
+      "fileHash": "sha256-125cf944f5c826a3f4c304afb8496a30a2e7125fef5dbe0ab80e7249ce4bde4d",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "HanimeTV",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/hanimetv.hiki",
+      "version": 9,
+      "fileHash": "sha256-b399a37c4bdb51270a73ab5eb56f12c616b7bce584c7aaa32300e4f8c25bd8e6",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "HaoSeTV",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/haose.hiki",
+      "version": 2,
+      "fileHash": "sha256-6714eb36f90274048a2643643e77e1fbed2b856d841a1bdbb7f4f99aafd238b5",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "HDHub4u",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/hdhub4u.hiki",
+      "version": 1,
+      "fileHash": "sha256-516677f1fbcb748ea0b8b0237ad9410f9421f0ed5a8424ed0d47843ea9ca6e1c",
+      "tvTypes": ["series", "movie"]
+    },
+    {
+      "name": "HaiLuan",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/hjsqn.hiki",
+      "version": 1,
+      "fileHash": "sha256-8d105565602753157519169954585246927aa53ae2b27d2dea7f8da52b6cd7c4",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "Hotstar",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/hotstar.hiki",
+      "version": 1,
+      "fileHash": "sha256-e7b1b554696e0de5fcb490c27d92abcc37940d3f578fb3404b3b5b6519831731",
+      "tvTypes": ["series", "movie"]
+    },
+    {
+      "name": "HStream",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/hstream.hiki",
+      "version": 3,
+      "fileHash": "sha256-5e7254c64f5c8c21e100d2482741cc336e1fc88e3798f487553bb9baa65fe523",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "Iwara",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/iwara.hiki",
+      "version": 1,
+      "fileHash": "sha256-c3fa7f6c51cc7056bfed71b0e46d927e872e8ce1031e07462f563fc91af85fba",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "JavOpen",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/javopen.hiki",
+      "version": 2,
+      "fileHash": "sha256-f57ac527979aa300980ce3294e6373f32598edaaaa85f874d328142e487b4dc5",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "JioTV",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/jiotv.hiki",
+      "version": 1,
+      "fileHash": "sha256-b09575a706404f00da0bf518e7b7978687282049b3023c79e0c6c8a887850c4f",
+      "tvTypes": ["series", "movie"]
+    },
+    {
+      "name": "JustAnime",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/justanime.hiki",
+      "version": 3,
+      "fileHash": "sha256-dcd6c50ff4bbdc106c94aa5aaaa9a3c7f9afc43fed53f54db9c30c1549516df9",
+      "tvTypes": ["series", "movie"]
+    },
+    {
+      "name": "JustPlay",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/justplay.hiki",
+      "version": 2,
+      "fileHash": "sha256-fb8782c195fc6de1100f6cd6561fa8a44b3b46fc8522ba3a63596f8097da5284",
+      "tvTypes": ["series", "movie"]
+    },
+    {
+      "name": "Kdesa",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/kdesa.hiki",
+      "version": 2,
+      "fileHash": "sha256-4b18e49fcc05f114bdce1e60b7483dc60603f2077bb0ce5f9d249c7209a2e836",
+      "tvTypes": ["series", "movie"]
+    },
+    {
+      "name": "91KanPian",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/kpw91.hiki",
+      "version": 2,
+      "fileHash": "sha256-c7c91878ecb8dbf4b7d394577b8acd114a40b261db1480e76e230b4f74ec2f2a",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "Krx18",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/krx18.hiki",
+      "version": 4,
+      "fileHash": "sha256-d06111795023816d4e3ad52dbdf07060caf418499314b7c6eb27c831a07781ff",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "Kyren",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/kyren.hiki",
+      "version": 1,
+      "fileHash": "sha256-5178d3d538bb2d6f2aba358ee66f4c261a6814e0952c82d7ebbf32a9edef548a",
+      "tvTypes": ["series", "movie"]
+    },
+    {
+      "name": "LatAnime",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/latanime.hiki",
+      "version": 1,
+      "fileHash": "sha256-1da704500f7f8772776a8eae833bf7d23a72d496f1f70038ee290c90eb054fec",
+      "tvTypes": ["series", "movie"]
+    },
+    {
+      "name": "LeakPorner",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/leakporner.hiki",
+      "version": 3,
+      "fileHash": "sha256-0519f2605385d2da0acb102763c9075226799bf23f39ac7e1a974ea1ad5ea73e",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "Lexotic",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/lexotic.hiki",
+      "version": 1,
+      "fileHash": "sha256-bea2f92eeb1519c26eaf74e0bcdbde8642b6c79e53aca02e066508e7ff2da941",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "LiveCamRips",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/livecamrips.hiki",
+      "version": 2,
+      "fileHash": "sha256-49b6ca5fc8526842aa9a6c49f2f93786603846f4324cf18403e2732ffdd0e083",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "LiveTV",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/livetv.hiki",
+      "version": 2,
+      "fileHash": "sha256-f59776080d235e7c701a879066a6493d628142c9d2d9ce903053d35b31ce4a09",
+      "tvTypes": ["series", "movie"]
+    },
+    {
+      "name": "M3U Player",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/m3uplayer.hiki",
+      "version": 1,
+      "fileHash": "sha256-0f81c1716b9f97a2cccb046579d167619ea8cd83fd89e978564e5d6366014f05",
+      "tvTypes": ["series", "movie"]
+    },
+    {
+      "name": "Miruro",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/miruro.hiki",
+      "version": 2,
+      "fileHash": "sha256-01dbd5d4d1ae24231f58457fd5b3b8436616e8c94f0847d2a02e7c49c25d4cf0",
+      "tvTypes": ["series", "movie"]
+    },
+    {
+      "name": "MissAV (JAV)",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/missav.hiki",
+      "version": 4,
+      "fileHash": "sha256-5244772fb117e5b90ac2464bfc61daf3acab0e0a3f7a8939ffed2b3fb15c60f0",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "MovieBox",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/moviebox.hiki",
+      "version": 1,
+      "fileHash": "sha256-8a6fc890c37e563813b6fd37f2d7fe246743f9b71575adac25391ed29607fc86",
+      "tvTypes": ["series", "movie"]
+    },
+    {
+      "name": "MRDS",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/mrds.hiki",
+      "version": 6,
+      "fileHash": "sha256-948495cd677e4194c56a333a083dd8a3edf9f01f219ffa9d27c2142410febd04",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "Multimovies",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/multimovies.hiki",
+      "version": 2,
+      "fileHash": "sha256-30f1845ddf651af8e29cdd16874dd7cdf33adda957f981801bcc2fd64ec416f3",
+      "tvTypes": ["series", "movie"]
+    },
+    {
+      "name": "NetCinez",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/netcinez.hiki",
+      "version": 1,
+      "fileHash": "sha256-9fb2173bea6f9df65cdf901e4fd9ea5580952b63a508b636be384348a0fee0b2",
+      "tvTypes": ["series", "movie"]
+    },
+    {
+      "name": "Netflix",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/netflix.hiki",
+      "version": 1,
+      "fileHash": "sha256-80591d7d525549543fef5c3b55f5a02f6bc34cba7630345b84cb1f2da54eb8f4",
+      "tvTypes": ["series", "movie"]
+    },
+    {
+      "name": "NetNaija",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/netnaija.hiki",
+      "version": 2,
+      "fileHash": "sha256-965e9ef0adfec1aabbd86f5bd76b0c915a1b37de36cd8ce9237058b24ab96c8f",
+      "tvTypes": ["series", "movie"]
+    },
+    {
+      "name": "NetNaija-box",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/netnaijaapp.hiki",
+      "version": 1,
+      "fileHash": "sha256-e9eb79e759d046afb4ae5a6a8ce422bb406b1b7982b93bd4048e5513ec538773",
+      "tvTypes": ["series", "movie"]
+    },
+    {
+      "name": "9anime",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/nineanime.hiki",
+      "version": 2,
+      "fileHash": "sha256-04631f947af9cf298a0ef4f02166759f985831cab3734f5a3f9743fc44c75e08",
+      "tvTypes": ["series", "movie"]
+    },
+    {
+      "name": "OHLI24",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/ohli24.hiki",
+      "version": 1,
+      "fileHash": "sha256-e3e8782de9ec6aef3c6d9a81917052782c05f8d91005ba585e39eca5e18e4c23",
+      "tvTypes": ["series", "movie"]
+    },
+    {
+      "name": "Oppai Stream",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/oppai.hiki",
+      "version": 3,
+      "fileHash": "sha256-2327d56c566a89d108a4f0da42c02f1bf36fc0f684a3fd2e83f7c111dddca69d",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "Phisher",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher.hiki",
+      "version": 4,
+      "fileHash": "sha256-771f227afdb0d93916a63ba3a6c8a43f1209e75224a205263fad266db200ffb2",
+      "tvTypes": ["movie","tv"]
+    },
+    {
+      "name": "PimpBunny",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/pimpbunny.hiki",
+      "version": 1,
+      "fileHash": "sha256-0cbcfbf3aaff5f95cb7667c2725524d7bf217657878df87da6b0c7eccf65623a",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "Porn4Fans",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/porn4fans.hiki",
+      "version": 2,
+      "fileHash": "sha256-e986f9fd7ecb348ed0736971800394b632a51716ec3219413d49ed77f6bcd741",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "PornBimbo",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/pornbimbo.hiki",
+      "version": 2,
+      "fileHash": "sha256-f9f84cfb127a620c43fae9ec622942f47ab2dc254f86da35ce6ba33673b875fa",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "PornHoarder",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/pornhoarder.hiki",
+      "version": 3,
+      "fileHash": "sha256-685981a886a5f177329bba7ae05d6b6bd4f1af49247132464dbeec16f2555e39",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "PPJAV",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/ppjav.hiki",
+      "version": 2,
+      "fileHash": "sha256-0d9cd8242907f83a42ac9ac23c2bede74b04b330eb38da71f62708a150df0a34",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "PrimeVideo",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/primevideo.hiki",
+      "version": 1,
+      "fileHash": "sha256-2d463626cc3cb3986f2edfd1b8d0dab6f3d3fe52b6147b5116c99e975c7bf58e",
+      "tvTypes": ["series", "movie"]
+    },
+    {
+      "name": "Rare Toons India",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/rareanimesindia.hiki",
+      "version": 2,
+      "fileHash": "sha256-fa4b3f31d17dc6cbfc259ed0d1c89de1db449639e934dc27e8893a1aacfe9156",
+      "tvTypes": ["series", "movie"]
+    },
+    {
+      "name": "ReAnime",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/reanime.hiki",
+      "version": 2,
+      "fileHash": "sha256-c0353d7dd2f5d95f5256953dc2cdef6d7f10477a5f840423e1521753434622ba",
+      "tvTypes": ["series", "movie"]
+    },
+    {
+      "name": "ReplayZone",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/replayzone.hiki",
+      "version": 2,
+      "fileHash": "sha256-fbff36e20437e45784bdc35f1797121faa60afbbe52689488eefb062537819f1",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "91SanJi",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/sanji.hiki",
+      "version": 2,
+      "fileHash": "sha256-c274ef7dfdcb61415ac286969db07f9f5051061473e3c85863df10f879591cf7",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "SeHu",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/sehu.hiki",
+      "version": 1,
+      "fileHash": "sha256-382652ab834675a2b21b0f39ef927143520cc04a8290fa8ba5817ea3a3bfecaa",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "Senshi",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/senshi.hiki",
+      "version": 2,
+      "fileHash": "sha256-ff35b99330b460e0591d8edaea95bee2c8011caf4de05225f4aec091fe8d76b3",
+      "tvTypes": ["series", "movie"]
+    },
+    {
+      "name": "91She",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/she91.hiki",
+      "version": 2,
+      "fileHash": "sha256-aa1df0f27c3347fcabb6517f8933f0101eae64e106243004c895d3346752a669",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "ShowCamRips",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/showcamrips.hiki",
+      "version": 2,
+      "fileHash": "sha256-5bfdf1d1317533bb3c900d7a852d6e487f3327246a4db90d86b54f099aaf6bd1",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "StreamedPk",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/streamedpk.hiki",
+      "version": 2,
+      "fileHash": "sha256-3a888db6a733a7f422c5cfd8e1310bfcfe906800ab889f1da2779456f52686a9",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "91TanHua",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/tanhua.hiki",
+      "version": 2,
+      "fileHash": "sha256-6d5622e454b56f4c43725f422af55c7ff05d9a9cc8acbe2683b7c98e5feba55f",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "TheMoviesFlix",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/themoviesflix.hiki",
+      "version": 2,
+      "fileHash": "sha256-2a35659337255bcae1d56ba6998b77b51554731ae933a62ebeadaf26f9e34a59",
+      "tvTypes": ["series", "movie"]
+    },
+    {
+      "name": "ToonHub",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/toonhub.hiki",
+      "version": 1,
+      "fileHash": "sha256-2ab40e80cbb650a1f3e43ada00307337f1fc85b6b3bd7c975e35697575a8a839",
+      "tvTypes": ["series", "movie"]
+    },
+    {
+      "name": "TorrentsV1",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/torrentsv1.hiki",
+      "version": 2,
+      "fileHash": "sha256-74b542d91dd75cd3c9e31ee8250208c8f0df6f0042cda93138010cef862320f2",
+      "tvTypes": ["series", "movie"]
+    },
+    {
+      "name": "Tubes",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/tubes.hiki",
+      "version": 3,
+      "fileHash": "sha256-e39d4e78970a1b6cd8f4af9bfcfcb23a9e9a29ae1962e5ca10ce17910cd1e485",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "2DHive",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/twodhive.hiki",
+      "version": 2,
+      "fileHash": "sha256-fd8ca8bfe4f448eeaab1efa0274a737ba69a5a3e92e0fc028d1f07ea1de6ea4c",
+      "tvTypes": ["series", "movie"]
+    },
+    {
+      "name": "WatchHentai",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/watchhentai.hiki",
+      "version": 5,
+      "fileHash": "sha256-c599b57215c2a3529945938f38af10d0a5245bcf8ae07873adef88093d2cd09c",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "Xanime",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/xanime.hiki",
+      "version": 2,
+      "fileHash": "sha256-a589928749990a752d9e59b495278506b8875bc8579d51b31823eb93a1056b4d",
+      "tvTypes": ["series", "movie"]
+    },
+    {
+      "name": "XFree",
+      "description": "Auto-built Hikari extension from this repo.",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/xfree.hiki",
+      "version": 1,
+      "fileHash": "sha256-16f8ff102fea9ab061ed5743236f40018c4326816bb9ad72490778a89202a2e5",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "anime-AniKoto",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/anime-AniKoto.cs3",
+      "version": 1,
+      "fileHash": "sha256-a9613116d1d6dd6c6c0f030e4a388dbc3d93e5a88999bd86b86fae8dd1f68723",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "anime-Anikage",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/anime-Anikage.cs3",
+      "version": 1,
+      "fileHash": "sha256-0a49c3729e3b00a2eb15581070d0bab408127a2526cd486eb602b1b2b3bdf428",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "anime-Animekhor",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/anime-Animekhor.cs3",
+      "version": 1,
+      "fileHash": "sha256-aa18fda2169b6d8f4d94cbacedb2a0375c0424bd748137d138ca74c4a22d67f1",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "anime-Animexin",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/anime-Animexin.cs3",
+      "version": 1,
+      "fileHash": "sha256-ab417e2b87129a354c0566fdb58638fa96bbc1365c19de3f82a360999fd7f238",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "cncverse-AniKoto",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/cncverse-AniKoto.cs3",
+      "version": 1,
+      "fileHash": "sha256-5ce4df1afde0bff6ebb41926c9ef1b70293117d1b50e9045315ef23d2cfebc03",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "cncverse-AnimeSuge",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/cncverse-AnimeSuge.cs3",
+      "version": 1,
+      "fileHash": "sha256-acfe5a662986414530adf3f4c03e69f5a83598a1bbfde7370c2821f4bf785ba9",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "cncverse-BilibiliProvider",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/cncverse-BilibiliProvider.cs3",
+      "version": 1,
+      "fileHash": "sha256-68a1ff86a4f4343ec8dd73f37f4c4edf5d6569573cfb39a9ee0c2e592fe89896",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "cncverse-CNC_Verse",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/cncverse-CNC_Verse.cs3",
+      "version": 1,
+      "fileHash": "sha256-7163e5cf6c0653b796af364045e86fcb075ec2d532dca502aeba1d9040aae7e6",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "cncverse-CNC_Verse_Mobile",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/cncverse-CNC_Verse_Mobile.cs3",
+      "version": 1,
+      "fileHash": "sha256-7a68bbe1c984cd73b2c52867a8dba5ca2d67f87861c399e8f67a7908c85cbad0",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "cncverse-CineTvProvider",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/cncverse-CineTvProvider.cs3",
+      "version": 1,
+      "fileHash": "sha256-13780c3526a4805a7e28eb8aa219f0baf3d12fca47ddb0d5c2d5e94a5b36e741",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "cncverse-CricifyProvider",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/cncverse-CricifyProvider.cs3",
+      "version": 1,
+      "fileHash": "sha256-422c6458a196043b6816496b7bb30da90ffc3f7f3b7ed1d8d087cc91d48b336d",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "cncverse-DesiSerialsProvider",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/cncverse-DesiSerialsProvider.cs3",
+      "version": 1,
+      "fileHash": "sha256-c4fac416454e861ede1c55ff0900b2bbaf56b8e3e9f0f351fa7986d8e6cc23cc",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "cncverse-DoFlixProvider",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/cncverse-DoFlixProvider.cs3",
+      "version": 1,
+      "fileHash": "sha256-9861bea92fb9545549955e2d6cb92888c72d0bb606cc0f1f509f9b09344fec54",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "cncverse-EinthusanProvider",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/cncverse-EinthusanProvider.cs3",
+      "version": 1,
+      "fileHash": "sha256-39a69881966cbb1fdd2e0a9cbc2bde9769f299a1bf911216fc5cfd8f0e8e2add",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "cncverse-GoldenAudiobook",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/cncverse-GoldenAudiobook.cs3",
+      "version": 1,
+      "fileHash": "sha256-c50fb21075caec65763ace2fd6f1c03865d233d369449ad944c0253a10b3b2c2",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "cncverse-HDOProvider",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/cncverse-HDOProvider.cs3",
+      "version": 1,
+      "fileHash": "sha256-3648083780c3c8bc6e1099fdddd702b429296e7845bf714e26ab36a8e1e82936",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "cncverse-HDrezkaProvider",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/cncverse-HDrezkaProvider.cs3",
+      "version": 1,
+      "fileHash": "sha256-be713d0cee8feac0332d430c615ef6c73d113e076f9fb08ee8c44cb74df8ac57",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "cncverse-LibriVoxAudiobook",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/cncverse-LibriVoxAudiobook.cs3",
+      "version": 1,
+      "fileHash": "sha256-3e249f8af9a558b80549295bceabc4c7e7494414a520702bd1949b81d18c6031",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "cncverse-LivXowProvider",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/cncverse-LivXowProvider.cs3",
+      "version": 1,
+      "fileHash": "sha256-f2055853524260c5a8679b7091486a2ab435beefb9cf0cfbaa5405e2d82cdc53",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "cncverse-M3UPlaylistPlayerProvider",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/cncverse-M3UPlaylistPlayerProvider.cs3",
+      "version": 1,
+      "fileHash": "sha256-514ebc2e96c3ef7ba22db1088f19e70a42b0eb65313096ecd38427256fc6c74e",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "cncverse-MLSBDProvider",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/cncverse-MLSBDProvider.cs3",
+      "version": 1,
+      "fileHash": "sha256-7a0fe52dedd546eb0b2df5c16c2e0cd08dd8bcd791ec083df6c62b26236de5a4",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "cncverse-MovieBoxProvider",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/cncverse-MovieBoxProvider.cs3",
+      "version": 1,
+      "fileHash": "sha256-9f43d159fa470ec85664827dfce4d0cacab4abd1b92027b3bb6d7f16b653e662",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "cncverse-MovieBoxProviderIN",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/cncverse-MovieBoxProviderIN.cs3",
+      "version": 1,
+      "fileHash": "sha256-33e5375e2ab72bbac7d8cad431157c829155a417aab79439bbd6d926d24aaf6d",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "cncverse-MovieLinkBDProvider",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/cncverse-MovieLinkBDProvider.cs3",
+      "version": 1,
+      "fileHash": "sha256-0aed7f8078304190bf60d0b41870188230131e1bcce9b4ecb8dfe3983d4fcb64",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "cncverse-MoviezwapProvider",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/cncverse-MoviezwapProvider.cs3",
+      "version": 1,
+      "fileHash": "sha256-5d8fae1c94925bff9dadc1bc7a060f41f6b20d44373bf073dfb70beb4680f4f3",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "cncverse-PikashowProvider",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/cncverse-PikashowProvider.cs3",
+      "version": 1,
+      "fileHash": "sha256-d66b55f33700d2ca203e81a216b8af2652f69f8ce1925afb1656ec63d5173806",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "cncverse-PlayFyProvider",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/cncverse-PlayFyProvider.cs3",
+      "version": 1,
+      "fileHash": "sha256-3035053ba05a11b65e2a6473adff668513f26f12daacceb28e283eb708564d1d",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "cncverse-PlayZTVProvider",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/cncverse-PlayZTVProvider.cs3",
+      "version": 1,
+      "fileHash": "sha256-8541a6dbf0c8fdd6dbf698548e85a856cdd11be27d99db0ee3a1ccda5f4226b5",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "cncverse-RadioIndiaProvider",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/cncverse-RadioIndiaProvider.cs3",
+      "version": 1,
+      "fileHash": "sha256-682268c0e0864c2dda9d8660e1265f3d794cb244b5ca4c930d634aaebef55f03",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "cncverse-Rtally",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/cncverse-Rtally.cs3",
+      "version": 1,
+      "fileHash": "sha256-8615e9594354d9d68bfd7fe588279552f50f78ce2974f565091aee4fea0c3f73",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "cncverse-SKTechProvider",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/cncverse-SKTechProvider.cs3",
+      "version": 1,
+      "fileHash": "sha256-28cbd8c39151920fff25c745d3dfde13a214e431872ce53b39a36defb048563a",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "cncverse-SportzxProvider",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/cncverse-SportzxProvider.cs3",
+      "version": 1,
+      "fileHash": "sha256-814950e65834e929d8d3eb66fa4c50223bbd9c3c786188a3ba934d4e185d6ab4",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "cncverse-StreamFlixProvider",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/cncverse-StreamFlixProvider.cs3",
+      "version": 1,
+      "fileHash": "sha256-db03d09c0ad9035dd2ff0a174e15afde88eeca3f0984854fbcb13537d170ec44",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "cncverse-TamilDhoolProvider",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/cncverse-TamilDhoolProvider.cs3",
+      "version": 1,
+      "fileHash": "sha256-c7208632f75868e5adc5b0dc1bcf2357e9fe5826dc22eb1e35a9073d75ccd435",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "cncverse-TamilUltraProvider",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/cncverse-TamilUltraProvider.cs3",
+      "version": 1,
+      "fileHash": "sha256-9a5d959417b1877695b8507a662f074c9cac501ce1efe98a3cc5545bccad1c8a",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "cncverse-Tamilian",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/cncverse-Tamilian.cs3",
+      "version": 1,
+      "fileHash": "sha256-693426348095c8b59ab1b52717f6407961989972b432ad8e4706405f7ee87897",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "cncverse-Watch32",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/cncverse-Watch32.cs3",
+      "version": 1,
+      "fileHash": "sha256-370ff58df1d1b1aad25d50d748a59eb1b54e399d8b12b28289925e0049d7b76f",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "cncverse-XonProvider",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/cncverse-XonProvider.cs3",
+      "version": 1,
+      "fileHash": "sha256-4a1474b52b790646d88626856feb1f34aa7f549b0f3e7ded19887b338cf12c20",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-AllMovieLandProvider",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-AllMovieLandProvider.cs3",
+      "version": 1,
+      "fileHash": "sha256-c0110b8fd1fd27b547f33d1f46491776a8631eac5341b11a2c1b6a96b418b88d",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-AniKoto",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-AniKoto.cs3",
+      "version": 1,
+      "fileHash": "sha256-a9613116d1d6dd6c6c0f030e4a388dbc3d93e5a88999bd86b86fae8dd1f68723",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-Anichi",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-Anichi.cs3",
+      "version": 1,
+      "fileHash": "sha256-7472db41ca61a55bd8908ca05fe20cf7da964d5436c142e277f8b3e724725f29",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-Anikage",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-Anikage.cs3",
+      "version": 1,
+      "fileHash": "sha256-0a49c3729e3b00a2eb15581070d0bab408127a2526cd486eb602b1b2b3bdf428",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-AnimeCloud",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-AnimeCloud.cs3",
+      "version": 1,
+      "fileHash": "sha256-e6b38b7dc248858c69651c94c6315278682513a0964d825e2a0f4262d26d85c8",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-AnimeDekhoProvider",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-AnimeDekhoProvider.cs3",
+      "version": 1,
+      "fileHash": "sha256-ce8eea39c012ac298f200dc593b5d3f7c1e80941f03931f9857dd66e50200946",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-AnimePahe",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-AnimePahe.cs3",
+      "version": 1,
+      "fileHash": "sha256-b8806bb9a987b0d40dae15de36894ef7ea16b9cbecfe0b703b29fd33436397c4",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-Animeav1",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-Animeav1.cs3",
+      "version": 1,
+      "fileHash": "sha256-020b045d1364c43c113dc99f17969d912c7c3838775cb7335f2fab0e7e2a2d28",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-Animedubhindi",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-Animedubhindi.cs3",
+      "version": 1,
+      "fileHash": "sha256-29a2bb501774bdc20dee8bd641aa3d51bf5f246b1aa085b9cc7069c251ccae74",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-Animekhor",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-Animekhor.cs3",
+      "version": 1,
+      "fileHash": "sha256-aa18fda2169b6d8f4d94cbacedb2a0375c0424bd748137d138ca74c4a22d67f1",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-Animenosub",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-Animenosub.cs3",
+      "version": 1,
+      "fileHash": "sha256-e5ee141ac78556cd1e62f7a87bc6aa3d45f5cca7d0bf0767545beab9e9708ef4",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-Animesalt",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-Animesalt.cs3",
+      "version": 1,
+      "fileHash": "sha256-276a6874ed5ddee3b91f64c28430632128738980976f585a3fe22b722eb05edd",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-Animexin",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-Animexin.cs3",
+      "version": 1,
+      "fileHash": "sha256-ab417e2b87129a354c0566fdb58638fa96bbc1365c19de3f82a360999fd7f238",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-Aniworld",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-Aniworld.cs3",
+      "version": 1,
+      "fileHash": "sha256-d08ef4bf9d77645a213a6c16a9ad27419a7586503b62c1a49d0a83669a2a5b66",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-Anizone",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-Anizone.cs3",
+      "version": 1,
+      "fileHash": "sha256-8f20d921567da69ef851da997bdad61070c724ae206c9bdea373738a07340640",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-BanglaPlex",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-BanglaPlex.cs3",
+      "version": 1,
+      "fileHash": "sha256-a8d2e3380b6f83e26d2662ef3d8abc03d9b2ba600f567c56a819fd2ef77fb7ed",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-Cinefreak",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-Cinefreak.cs3",
+      "version": 1,
+      "fileHash": "sha256-d6b1feb349a2c3aa2de85c5f0987c3c9ff735201b5dd93c2e77399335ddfe8bf",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-Cinemacity",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-Cinemacity.cs3",
+      "version": 1,
+      "fileHash": "sha256-3ba0381073a323c4080cce9d2a99fbc9acf7916cbe41cdc21ad194978729f218",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-Coflix",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-Coflix.cs3",
+      "version": 1,
+      "fileHash": "sha256-94354971d549515d5dd8e364dabc43a86b54691a74e665a3610ab246cfd19c77",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-Desicinemas",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-Desicinemas.cs3",
+      "version": 1,
+      "fileHash": "sha256-a6916808e438dd6488a1f49c4ace42d9ee40758e982c9a64cdf3938fb38bef8d",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-Donghuastream",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-Donghuastream.cs3",
+      "version": 1,
+      "fileHash": "sha256-2f53db51fc1ca2e9ed1f30aff53ff93fe1afc5eeeaaf8d1bf1ee1388cb995aff",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-DoraBash",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-DoraBash.cs3",
+      "version": 1,
+      "fileHash": "sha256-077877ee13546d6e267e4100b2328467de5a91139bd920ced244a7b22b269268",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-DudeFilms",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-DudeFilms.cs3",
+      "version": 1,
+      "fileHash": "sha256-f5fb21a2d2c829b77c984e0aa46e28996317aca54151ccf6985b6ee2ad817f71",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-Fibwatch",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-Fibwatch.cs3",
+      "version": 1,
+      "fileHash": "sha256-5e1c049d8afbbd7847f8c2f0f245e53cd589a627dd1c889e978678ee0b00d452",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-Fivemovierulz",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-Fivemovierulz.cs3",
+      "version": 1,
+      "fileHash": "sha256-48cd89d4dc892743ded6c98ad91e01d1934895f1ad7296fdcbc138298cd4627f",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-FourKHDHub",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-FourKHDHub.cs3",
+      "version": 1,
+      "fileHash": "sha256-4b6d511d0b74e2a7b785de140e8402cabd2697a7241ad7802094b3e272818548",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-Goojara",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-Goojara.cs3",
+      "version": 1,
+      "fileHash": "sha256-1bda758c2c6f29740d422f1381f2207a6fdceeca0df7c5892872f24ad642bb06",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-HDhub4u",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-HDhub4u.cs3",
+      "version": 1,
+      "fileHash": "sha256-c82ef96e008777baf3f67bfbbc771a5f023597c7f2dd66a5bfd38bb4cd160294",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-Hdmovie2",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-Hdmovie2.cs3",
+      "version": 1,
+      "fileHash": "sha256-37f45307c4d7e26a87378a5a7918d55cb2791152ed4bffacedf748fd18a36348",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-Hindmoviez",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-Hindmoviez.cs3",
+      "version": 1,
+      "fileHash": "sha256-2f883b99457682ed8715d27ebff9dc425c9a1f4677b47564d68f773eb9a8f1b4",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-IPTVPlayer",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-IPTVPlayer.cs3",
+      "version": 1,
+      "fileHash": "sha256-ff14ad3900a5092e11a641d7bdabc0edfc559ade14bf6d417749a3e28babdeb5",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-IStreamFlare",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-IStreamFlare.cs3",
+      "version": 1,
+      "fileHash": "sha256-c8159ef3bcbf82392f01f104a2064d7e8f8d69ae60e5e8899c612bfb57a78781",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-IdlixProvider",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-IdlixProvider.cs3",
+      "version": 1,
+      "fileHash": "sha256-4ec7ff13ff87f44322f5c53106e7a34c0a0b8bef06636c14ebe2388836d79b6c",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-Jellyfin",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-Jellyfin.cs3",
+      "version": 1,
+      "fileHash": "sha256-e52281c5931d23f39ca7448ae300bb4c849f7ad687baed1741817a5130ef4ac6",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-Kickassanime",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-Kickassanime.cs3",
+      "version": 1,
+      "fileHash": "sha256-a2bf4e04da9ef924eaf83b162028f40eb4221dc36deeafbbba9019355ce9190a",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-KisskhProvider",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-KisskhProvider.cs3",
+      "version": 1,
+      "fileHash": "sha256-ff9bc23765b32fe6285ed838b27ff43db46426ac4f4a3031fe90f31804481a14",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-Latanime",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-Latanime.cs3",
+      "version": 1,
+      "fileHash": "sha256-c5b48649ed85e4a03478a66f5782bdcd42999be169c4e50873ebc04893b30cc5",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-LayarKacaProvider",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-LayarKacaProvider.cs3",
+      "version": 1,
+      "fileHash": "sha256-f2bce59a3c4ef87aa458945fa1a0418295af9cd9df37eb8649cc2d3c314cd80d",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-MassTamilanProvider",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-MassTamilanProvider.cs3",
+      "version": 1,
+      "fileHash": "sha256-88988ba2a64eb0a061adacb6d7c7f4796846ab8e0fa1092b9101bf616d1c5bd0",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-Megakino",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-Megakino.cs3",
+      "version": 1,
+      "fileHash": "sha256-2a7debc96e9630239d602fbe6fd5c681291431282258dd545a83fe9768f78a25",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-Microtv",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-Microtv.cs3",
+      "version": 1,
+      "fileHash": "sha256-9f5005ca2083b8677c17530d88c985c5ebd941c3df6586d98bfbb5a09389cc8d",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-MovieBoxProvider",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-MovieBoxProvider.cs3",
+      "version": 1,
+      "fileHash": "sha256-fd0ea3e700e1a58f3662b7a5ed3d8e95057d44c8a346b354ae8f4af06e2f52e1",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-Movies4u",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-Movies4u.cs3",
+      "version": 1,
+      "fileHash": "sha256-0db86150025a7efc7d969d94bb6602f6fd89b335a7ce829b5498e7248328bbd9",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-MultiMoviesProvider",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-MultiMoviesProvider.cs3",
+      "version": 1,
+      "fileHash": "sha256-8ad06d9e1884eaafb3849bf839429e71ea8be011d32c3e764c5f451034aac581",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-Netcinez",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-Netcinez.cs3",
+      "version": 1,
+      "fileHash": "sha256-3a23e071e9a23c0bd274dd1c7b940b6754776ba9da12b6c5c3efba91f3ec3955",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-OHLI24",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-OHLI24.cs3",
+      "version": 1,
+      "fileHash": "sha256-bc2030c90b28183b49b5f31d40f759424ccc5a3891596ef307ec502b9c53c064",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-OnePace",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-OnePace.cs3",
+      "version": 1,
+      "fileHash": "sha256-44cbaa8e8a8ce9f9d6496be807514bee6f8e0a03d6c4ffcbc60169335036e46d",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-OneTouchTV",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-OneTouchTV.cs3",
+      "version": 1,
+      "fileHash": "sha256-795af852d517c51992550bdc923fe2a80b5daacfeb45d0e8dcfc38dbbe671ed3",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-Pencurimovie",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-Pencurimovie.cs3",
+      "version": 1,
+      "fileHash": "sha256-ceb050de85f8faf6807befa1409801445a9c039fdcd148bfb1aee1393afb3466",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-Pinoymoviepedia",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-Pinoymoviepedia.cs3",
+      "version": 1,
+      "fileHash": "sha256-0d4db3806ff94a1b583c71a42ee5dcefb403a45732b49b24c522d93eb86f6798",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-Piratexplay",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-Piratexplay.cs3",
+      "version": 1,
+      "fileHash": "sha256-ac5ad31477253759436a6cafbcbf5d4b4364e0ffbf942adf493f68f2f41aced2",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-Pmsm",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-Pmsm.cs3",
+      "version": 1,
+      "fileHash": "sha256-e05d0496e47e999c99748f0f233c5aa621779e426b45ee30fb4a2b531068ec81",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-PublicSportsIPTV",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-PublicSportsIPTV.cs3",
+      "version": 1,
+      "fileHash": "sha256-922f8a1d66324fbae1f72d61fcd1626aa5fb87e3ad41bbca207cbe6774e33fec",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-QuickIPTV",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-QuickIPTV.cs3",
+      "version": 1,
+      "fileHash": "sha256-e3bbcd8dd96c4efbe6bfe73b93372b80ca6dfb743ea6b4123fa7630b42a98319",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-RingZ",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-RingZ.cs3",
+      "version": 1,
+      "fileHash": "sha256-98af3ddfc893dd2376612b8f786e51015be557f73a0967ffa070ff25ed5d3656",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-ShowBox",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-ShowBox.cs3",
+      "version": 1,
+      "fileHash": "sha256-5fe015cd613c3cb86b4cbff2deb4df981ab1616b078484cb17ffe2f489a9f5a2",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-StreamPlay",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-StreamPlay.cs3",
+      "version": 1,
+      "fileHash": "sha256-077550124efd1e64a1fb3447f0b769b2af92e982da80eaa7ca06a2adf192cbe8",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-StremioAddon",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-StremioAddon.cs3",
+      "version": 1,
+      "fileHash": "sha256-47ebb9c7092a2c91c34e457dfad5bbeb3099a362000f0d54cfcbee85e9d52ced",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-StremioX",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-StremioX.cs3",
+      "version": 1,
+      "fileHash": "sha256-f1b397e5255486308c86b2179f520b0ecc61025dded21c4aaec5dda41e370a21",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-SuperStream",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-SuperStream.cs3",
+      "version": 1,
+      "fileHash": "sha256-a61a2817e486e8efc561de9b6e1015f4550fd7ae5a537203412f1ecaae4d6802",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-ToonHub",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-ToonHub.cs3",
+      "version": 1,
+      "fileHash": "sha256-59d5ed0a533270b746f993a55efd2862867c62ae057c4f730b2ad230e7d50093",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-ToonTales",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-ToonTales.cs3",
+      "version": 1,
+      "fileHash": "sha256-21ad9a743609d7f8e1fb98c0da7079d7aca7891bb8a0c218d89f1686c37d7346",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-Toonstream",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-Toonstream.cs3",
+      "version": 1,
+      "fileHash": "sha256-1d3bb6b587a529500924fc8561f48e04c3dbe38fcb9b2a493ed3fb712d38fae3",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-Topcartoons",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-Topcartoons.cs3",
+      "version": 1,
+      "fileHash": "sha256-aabcb8c803f1fe3601fa406e5b0ba7a8412a75e9e755b8d258f3ad883ad581ad",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-Topstreamfilm",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-Topstreamfilm.cs3",
+      "version": 1,
+      "fileHash": "sha256-85b39b33d81caef06f55c11d5727f871c540cdfe6b1acc49d9ad668346fc8550",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-TorraStream",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-TorraStream.cs3",
+      "version": 1,
+      "fileHash": "sha256-0c206e93d16a0fff80605c92b408d7a43cee59cc1eb2350548a808825da9da1e",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-UHDmoviesProvider",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-UHDmoviesProvider.cs3",
+      "version": 1,
+      "fileHash": "sha256-a803f74744476352aea3ce7c0b4118f3db0ad4430e498d1a46e09b3254dab06d",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-Ultima",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-Ultima.cs3",
+      "version": 1,
+      "fileHash": "sha256-e0c7803d683220a5ecc9e3427e6f42782b8ddd3f70368b9d53f8d6f96fcd52f7",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-XDMovies",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-XDMovies.cs3",
+      "version": 1,
+      "fileHash": "sha256-a8f775e10b39a54bbd73b0e1b8862fd20491a215fce0a0860a02922366cad4d6",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-YTS",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-YTS.cs3",
+      "version": 1,
+      "fileHash": "sha256-9bd17afc62da0c5713f8dd9e71796f30157e6f63ec344e616d5831b083bf0ea9",
+      "tvTypes": ["movie"]
+    },
+    {
+      "name": "phisher-Zinkmovies",
+      "description": "Native CloudStream .cs3 extension (auto-built from this repo).",
+      "url": "https://github.com/codegeasse1/hikari-extensions/releases/download/continuous/phisher-Zinkmovies.cs3",
+      "version": 1,
+      "fileHash": "sha256-49604051a3f0ddb33e7d5d39068a4524d16ceec18977c355b95dc96cc48e9224",
+      "tvTypes": ["movie"]
+    }
+  ]
+}
