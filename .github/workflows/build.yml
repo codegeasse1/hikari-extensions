@@ -68,10 +68,28 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           shopt -s nullglob # optional globs (native-cs3/*.cs3) expand to nothing instead of failing gh
+          # Upload one file at a time with retry+backoff: a single bulk
+          # upload trips GitHub's secondary rate limit (HTTP 403) partway
+          # through ~400 asset uploads. Retrying only the failed file keeps
+          # API calls minimal; the backoff honors the "wait a few minutes".
+          upload_one() {
+            local f="$1" tries=0
+            while [ "$tries" -lt 6 ]; do
+              if gh release upload continuous "$f" --repo "$GITHUB_REPOSITORY" --clobber; then
+                return 0
+              fi
+              tries=$((tries + 1))
+              echo "upload of $f failed (try $tries/6); waiting $((tries * 90))s"
+              sleep $((tries * 90))
+            done
+            echo "upload of $f failed 6 times"
+            return 1
+          }
+          files=( *.hiki *.jar native-cs3/*.cs3 repo.json repo-desktop.json )
           if gh release view continuous --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release upload continuous *.hiki *.jar native-cs3/*.cs3 repo.json repo-desktop.json --repo "$GITHUB_REPOSITORY" --clobber
+            for f in "${files[@]}"; do upload_one "$f" || exit 1; done
           else
-            gh release create continuous *.hiki *.jar native-cs3/*.cs3 repo.json repo-desktop.json --repo "$GITHUB_REPOSITORY" \
+            gh release create continuous "${files[@]}" --repo "$GITHUB_REPOSITORY" \
               --title "Continuous build" \
               --notes "Hikari extensions + repo.json, auto-built from main." || true
           fi
