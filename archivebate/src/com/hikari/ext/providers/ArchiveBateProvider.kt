@@ -28,7 +28,7 @@ import org.json.JSONObject
  * server-rendered and paginate with `?page=N`.
  *
  * Watch pages (`/u/watch/<id>` and archive pages) embed one or more file
- * hosts (playmogo/dood, dailymotion, uqload …) in iframes. Dood white-labels
+ * hosts (playmogo/dood, mixdrop/mxdrop, dailymotion, uqload …) in iframes. Dood white-labels
  * gate playback behind click-to-play + captcha, so this additionally walks
  * the site's own Download button (`/u/watch/<id>/download` redirects to the
  * file host's download page, which pre-renders a direct file link), captures
@@ -48,7 +48,7 @@ class ArchiveBateProvider : HikariProvider {
     override val name = "ArchiveBate"
     override val mainUrl = "https://archivebate.com"
     override val description = "Webcam archive — Chaturbate, Stripchat, Camsoda, BongaCams and more, plus community uploads. Home rows per platform with direct streams."
-    override val version = 5
+    override val version = 6
     override val tvTypes = setOf(HikariMediaType.MOVIE)
 
     override suspend fun getEpisodes(media: HikariMedia): List<HikariEpisode>? = null
@@ -330,7 +330,8 @@ class ArchiveBateProvider : HikariProvider {
         val h = hostOf(url)
         return when {
             "dailymotion" in h -> "Dailymotion"
-            "dood" in h || "playmogo" in h -> "Dood"
+            "mixdrop" in h || "mxdrop" in h || "mxcontent" in h -> "MixDrop"
+            "dood" in h || "playmogo" in h || "dsvplay" in h || "dsplayer" in h -> "Dood"
             "uqload" in h -> "Uqload"
             "streamtape" in h -> "Streamtape"
             "voe" in h -> "Voe"
@@ -357,6 +358,16 @@ class ArchiveBateProvider : HikariProvider {
         val withRef = pageHeaders + mapOf("Referer" to pageUrl)
         val static = runCatching { HikariNet.getStringSmart(iframeUrl, withRef) }.getOrNull()
         if (static != null) {
+            // MixDrop-family packed player (MDCore): direct file, no playback needed.
+            if ("MDCore" in static) {
+                val w = unpackMixdrop(static)?.let {
+                    Regex("""MDCore\.wurl\s*=\s*"([^"]+)"""").find(it)?.groupValues?.get(1)
+                }
+                if (!w.isNullOrBlank()) {
+                    val full = if (w.startsWith("//")) "https:$w" else w
+                    if (full.startsWith("http")) return listOf(Hit(full, "MP4", full.contains(".m3u8")))
+                }
+            }
             val urls = collectMediaUrls(static).filterNot(::isAdUrl)
             if (urls.isNotEmpty()) {
                 return urls.map { Hit(it, if (it.contains(".m3u8")) "HLS" else "MP4", it.contains(".m3u8")) }
@@ -414,6 +425,92 @@ class ArchiveBateProvider : HikariProvider {
             HikariNet.getStringSmart("$base/pass_md5/$token", pageHeaders + mapOf("Referer" to iframeUrl))
         }.getOrNull() ?: return null
         return Regex("""https?://[^"'\s<>\\]+\.mp4[^"'\s<>\\]*""").find(ans)?.value?.replace("\\/", "/")
+    }
+
+    /** Unpack the Dean-Edwards-style packer in MixDrop-family embeds. Null when absent. */
+    private fun unpackMixdrop(html: String): String? {
+        return try {
+            val anchor = "return p}('"
+            val a = html.indexOf(anchor)
+            if (a < 0) return null
+            // anchor includes the payload's opening quote; scan from the quote itself.
+            var p = a + anchor.length - 1
+            fun scanStr(from: Int): Pair<String, Int>? {
+                if (from >= html.length) return null
+                val q = html[from]
+                if (q != '\'' && q != '"') return null
+                val sb = StringBuilder()
+                var i = from + 1
+                while (i < html.length) {
+                    val c = html[i]
+                    if (c == '\\') {
+                        if (i + 1 >= html.length) return null
+                        sb.append(c); sb.append(html[i + 1]); i += 2; continue
+                    }
+                    if (c == q) return sb.toString() to (i + 1)
+                    sb.append(c); i++
+                }
+                return null
+            }
+            val payloadRaw = scanStr(p) ?: return null
+            p = payloadRaw.second
+            if (p >= html.length || html[p] != ',') return null
+            p++
+            val rEnd = html.indexOf(',', p)
+            if (rEnd < 0) return null
+            val radix = html.substring(p, rEnd).trim().toIntOrNull() ?: return null
+            p = rEnd + 1
+            val cEnd = html.indexOf(',', p)
+            if (cEnd < 0) return null
+            val count = html.substring(p, cEnd).trim().toIntOrNull() ?: return null
+            val symRaw = scanStr(cEnd + 1) ?: return null
+            var body = unescJs(payloadRaw.first)
+            val tab = unescJs(symRaw.first).split("|")
+            for (c in count - 1 downTo 0) {
+                val word = c.toString(radix)
+                val rep = if (c < tab.size) tab[c] else word
+                body = Regex("\\b" + Regex.escape(word) + "\\b").replace(body) { rep }
+            }
+            body
+        } catch (e: Exception) {
+            null
+        }
+    }
+
+    private fun unescJs(s: String): String {
+        val sb = StringBuilder()
+        var i = 0
+        while (i < s.length) {
+            val c = s[i]
+            if (c != '\\' || i + 1 >= s.length) {
+                sb.append(c); i++; continue
+            }
+            val n = s[i + 1]
+            when (n) {
+                'n' -> { sb.append('\n'); i += 2 }
+                'r' -> { sb.append('\r'); i += 2 }
+                't' -> { sb.append('\t'); i += 2 }
+                '0' -> { sb.append('\u0000'); i += 2 }
+                '\'' -> { sb.append('\''); i += 2 }
+                '"' -> { sb.append('"'); i += 2 }
+                '\\' -> { sb.append('\\'); i += 2 }
+                '/' -> { sb.append('/'); i += 2 }
+                'x' -> {
+                    if (i + 3 < s.length) {
+                        sb.append(s.substring(i + 2, i + 4).toIntOrNull(16)?.toChar() ?: n)
+                        i += 4
+                    } else { sb.append(n); i += 2 }
+                }
+                'u' -> {
+                    if (i + 5 < s.length) {
+                        sb.append(s.substring(i + 2, i + 6).toIntOrNull(16)?.toChar() ?: n)
+                        i += 6
+                    } else { sb.append(n); i += 2 }
+                }
+                else -> { sb.append(n); i += 2 }
+            }
+        }
+        return sb.toString()
     }
 
     /** Every absolute .mp4/.m3u8 URL in a blob of HTML/JS. */
