@@ -1,0 +1,6 @@
+{
+  "name": "ShowCamRips",
+  "version": 2,
+  "mainClass": "com.hikari.ext.providers.ShowCamRipsProvider",
+  "tvTypes": ["movie"]
+}
