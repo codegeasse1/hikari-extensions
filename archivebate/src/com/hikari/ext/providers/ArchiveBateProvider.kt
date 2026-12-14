@@ -12,35 +12,15 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
-import java.net.HttpURLConnection
-import java.net.URLEncoder
 import org.json.JSONObject
+import java.net.HttpURLConnection
+import java.net.URI
+import java.net.URLEncoder
 
 /**
  * ArchiveBate (archivebate.com) — webcam archive (Chaturbate, Stripchat,
  * Camsoda, BongaCams, Cam4, TikTok, Instagram, Onlyfans …) plus
  * member-uploaded community videos.
- *
- * The main archive grid is a Livewire component (skeleton HTML server-side,
- * videos load after JS runs), so platform/gender rows are fetched with
- * [HikariNet.getStringRendered] (real WebView) and fall back to the plain
- * HTTP body. Community videos (`/community/videos?page=N`) are
- * server-rendered and paginate with `?page=N`.
- *
- * Watch pages (`/u/watch/<id>` and archive pages) embed one or more file
- * hosts (playmogo/dood, mixdrop/mxdrop, dailymotion, uqload …) in iframes. Dood white-labels
- * gate playback behind click-to-play + captcha, so this additionally walks
- * the site's own Download button (`/u/watch/<id>/download` redirects to the
- * file host's download page, which pre-renders a direct file link), captures
- * Dood embeds in a WebView with an auto-click script (the challenge often
- * passes silently on real devices), and — so a video never shows "no
- * servers" — falls back to handing the watch page to the external browser.
- * Preroll ads are defeated three ways: ad-host filtering, rendered-DOM
- * `<video>` parsing (the feature URL sits there even during the preroll),
- * and real duration probing that sorts the feature above short ads.
- *
- * Search hits the site's own model index (`/api/v1/search`) and collects
- * each model's profile videos, falling back to a community-feed scan.
  */
 class ArchiveBateProvider : HikariProvider {
 
@@ -48,7 +28,7 @@ class ArchiveBateProvider : HikariProvider {
     override val name = "ArchiveBate"
     override val mainUrl = "https://archivebate.com"
     override val description = "Webcam archive — Chaturbate, Stripchat, Camsoda, BongaCams and more, plus community uploads. Home rows per platform with direct streams."
-    override val version = 6
+    override val version = 7
     override val tvTypes = setOf(HikariMediaType.MOVIE)
 
     override suspend fun getEpisodes(media: HikariMedia): List<HikariEpisode>? = null
@@ -105,6 +85,14 @@ class ArchiveBateProvider : HikariProvider {
 
     private fun isCommunity(path: String) = path.startsWith("community/")
 
+    private fun fullUrlForId(id: String): String {
+        val raw = id.trim()
+        if (raw.startsWith("http://", ignoreCase = true) || raw.startsWith("https://", ignoreCase = true)) {
+            return raw
+        }
+        return "$BASE/${raw.trimStart { it == '/' }}"
+    }
+
     override suspend fun getCatalog(catalog: HikariCatalog, page: Int): List<HikariMedia> {
         val path = catalog.rawType.trim().trim { it == '/' }
         if (path.isBlank()) return emptyList()
@@ -112,11 +100,14 @@ class ArchiveBateProvider : HikariProvider {
             val url = if (page <= 1) "$BASE/$path" else "$BASE/$path?page=$page"
             parseCommunity(getCachedSmart(url) ?: return emptyList())
         } else {
-            val url = if (page <= 1) "$BASE/$path" else "$BASE/$path?page=$page"
-            // Livewire grid: rendered WebView HTML first, plain body fallback.
-            val rendered = runCatching { HikariNet.getStringRendered(url, 25_000) }.getOrNull()
+            // Livewire platform/gender grids render page 1 via JS and do not paginate with ?page=N.
+            if (page > 1) return emptyList()
+            val url = "$BASE/$path"
+            val rendered = withTimeoutOrNull(18_000) {
+                runCatching { HikariNet.getStringRendered(url, 16_000) }.getOrNull()
+            }
             val grid = parseGeneric(rendered ?: "")
-            if (grid.isNotEmpty()) grid.takeIf { page <= 1 } ?: grid
+            if (grid.isNotEmpty()) grid
             else parseGeneric(getCachedSmart(url) ?: return emptyList()).ifEmpty {
                 parseCommunity(getCachedSmart(url) ?: return emptyList())
             }
@@ -146,7 +137,9 @@ class ArchiveBateProvider : HikariProvider {
                 for (u in users) {
                     val purl = "$BASE/profile/${encode(u)}"
                     val p = HikariNet.getStringSmart(purl, pageHeaders)
-                        ?: runCatching { HikariNet.getStringRendered(purl, 20_000) }.getOrNull()
+                        ?: withTimeoutOrNull(14_000) {
+                            runCatching { HikariNet.getStringRendered(purl, 12_000) }.getOrNull()
+                        }
                         ?: continue
                     for (m in parseCommunity(p)) out[m.id] = m
                     if (out.size >= 60) break
@@ -172,9 +165,9 @@ class ArchiveBateProvider : HikariProvider {
     }
 
     override suspend fun getMeta(media: HikariMedia): HikariMedia {
-        val page = getCachedSmart("$BASE/${media.id.trimStart { it == '/' }}") ?: return media
+        val page = getCachedSmart(fullUrlForId(media.id)) ?: return media
         val title = Regex("""<title>([^<]+)</title>""").find(page)?.groupValues?.get(1)
-            ?.replace(Regex("""\s*-\s*Archivebate\s*$"""), "")?.trim()
+            ?.replace(Regex("""\s*-\s*Archivebate\s*$""", RegexOption.IGNORE_CASE), "")?.trim()
             ?.takeIf { it.isNotBlank() }
         val poster = Regex("""background-image:\s*url\(['"]?([^'")]+)""").find(page)?.groupValues?.get(1)
             ?: Regex("""<meta[^>]*property="og:image"[^>]*content="([^"]+)"""").find(page)?.groupValues?.get(1)
@@ -185,19 +178,20 @@ class ArchiveBateProvider : HikariProvider {
     }
 
     override suspend fun getStreams(media: HikariMedia, episode: HikariEpisode?): List<HikariStream> {
-        val pageUrl = "$BASE/${media.id.trimStart { it == '/' }}"
-        // Static page first; archive watch pages inject the player with JS, so
-        // fall back to the rendered DOM when no player is found statically.
+        val pageUrl = fullUrlForId(media.id)
+        // Static page first; only invoke rendered DOM when neither an iframe nor a direct stream is present.
         var html = HikariNet.getStringSmart(pageUrl, pageHeaders)
-        if (html == null || !html.contains("<iframe", ignoreCase = true)) {
-            html = runCatching { HikariNet.getStringRendered(pageUrl, 25_000) }.getOrNull() ?: html
+        if (html == null || (!html.contains("<iframe", ignoreCase = true) && collectMediaUrls(html).isEmpty())) {
+            html = withTimeoutOrNull(14_000) {
+                runCatching { HikariNet.getStringRendered(pageUrl, 12_000) }.getOrNull()
+            } ?: html
         }
         if (html.isNullOrBlank()) return emptyList()
         val out = ArrayList<HikariStream>()
         val seen = LinkedHashSet<String>()
         fun add(url: String, server: String, label: String, isM3u8: Boolean, referer: String) {
             val clean = url.trim()
-            if (clean.length < 12 || !seen.add(clean)) return
+            if (clean.length < 12 || isAdUrl(clean) || !seen.add(clean)) return
             out += HikariStream(
                 name = "$server • $label",
                 url = clean,
@@ -210,9 +204,9 @@ class ArchiveBateProvider : HikariProvider {
         }
         // 1. media embedded directly in the watch page.
         for (u in collectMediaUrls(html)) {
-            if (!isAdUrl(u)) add(u, "Direct", if (u.contains(".m3u8")) "HLS" else "MP4", u.contains(".m3u8"), pageUrl)
+            add(u, "Direct", if (u.contains(".m3u8")) "HLS" else "MP4", u.contains(".m3u8"), pageUrl)
         }
-        // 2. every embedded server (Dood, Dailymotion, Uqload, …), static only.
+        // 2. embedded servers (Dood, Dailymotion, MixDrop, Uqload, …), static first.
         val tried = LinkedHashSet<String>()
         for ((i, src) in collectIframes(html).withIndex()) {
             val iframeUrl = resolveUrl(src, pageUrl) ?: continue
@@ -223,108 +217,78 @@ class ArchiveBateProvider : HikariProvider {
             }
         }
         if (out.isNotEmpty()) {
-            // Single Dood hit: verify it is the feature, not the preroll —
-            // a verified-short file falls through to the capture step below.
+            // Single Dood hit: make sure it is not just a <30s preroll clip.
             if (out.size == 1 && !out[0].isM3u8 && out[0].name.startsWith("Dood")) {
-                val d = runCatching {
-                    probeMp4Duration(out[0].url, out[0].headers["Referer"] ?: "")
-                }.getOrDefault(-1.0)
+                val d = withTimeoutOrNull(5_000) {
+                    runCatching { probeMp4Duration(out[0].url, out[0].headers["Referer"] ?: "") }.getOrDefault(-1.0)
+                } ?: -1.0
                 if (d < 0.0 || d > 30.0) return out
             } else {
                 return rankStreams(out)
             }
         }
-        // 3. the site's own Download button chain (static + header-only):
-        // `/u/watch/<id>/download` redirects to the file host's download
-        // page (host rotates: playmogo, dsvplay, … — followed dynamically),
-        // which pre-renders a direct `/download/<id>/o/<token>` file link.
-        // Only real file landings are returned (captcha gates are dropped).
-        val page = html
-        val chain = withTimeoutOrNull(45_000) { resolveDownloadChain(page, pageUrl, media) }.orEmpty()
+        // 3. the site's Download button chain (bounded cleanly to 12s).
+        val chain = withTimeoutOrNull(12_000) { resolveDownloadChain(html, pageUrl, media) }.orEmpty()
         for (u in chain) {
-            if (!isAdUrl(u)) add(u, "Server", if (u.contains(".m3u8")) "HLS" else "MP4", u.contains(".m3u8"), pageUrl)
+            add(u, "Server", if (u.contains(".m3u8")) "HLS" else "MP4", u.contains(".m3u8"), pageUrl)
         }
         if (out.isNotEmpty()) return rankStreams(out)
-        // 4. Dood-family embeds gate playback behind click-to-play + captcha;
-        // a headless load fires no media request, so capture each embed with
-        // an auto-click script. On real devices the challenge often passes
-        // silently and the feature URL is caught after the player reloads.
-        val capture = Regex("""https?://[^"'\s<>]+\.(?:m3u8|mp4)[^"'\s<>]*""")
+
+        // 4. Dood-family JS embed capture (bounded to 14s on the first Dood-family embed).
+        val capture = Regex("""https?://[^"'\s<>]+\.(?:m3u8|mp4)[^"'\s<>]*""", RegexOption.IGNORE_CASE)
         val doodRe = Regex("dood|playmogo|dsvplay|abstream|dsplayer|doodstream|doodre")
-        for (frame in tried.filter { doodRe.containsMatchIn(hostOf(it)) }.take(2)) {
-            val hits = withTimeoutOrNull(42_000) {
+        val clickNudgeJs =
+            "(function(){function go(){try{document.querySelectorAll('video').forEach(function(v){v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){});});}catch(e){}try{['.vjs-big-play-button','.jw-icon-display','.plyr__control--overlaid','.play-button','#play','.btn-play','[aria-label=\"Play\"]'].forEach(function(s){var b=document.querySelector(s);if(b)b.click();});}catch(e){}}go();var t=setInterval(go,1500);setTimeout(function(){clearInterval(t);},11000);})();"
+        for (frame in tried.filter { doodRe.containsMatchIn(hostOf(it)) }.take(1)) {
+            val hits = withTimeoutOrNull(14_000) {
                 runCatching {
                     HikariNet.resolveWithWebView(
-                        frame, capture, timeoutMs = 40_000,
-                        script = "(function(){var t=setInterval(function(){var b=document.querySelector('.vjs-big-play-button');if(b){try{b.click()}catch(e){}}},2000);setTimeout(function(){clearInterval(t)},36000);})();",
+                        frame,
+                        capture,
+                        timeoutMs = 12_000,
+                        script = clickNudgeJs,
                     )
                 }.getOrDefault(emptyList())
             }.orEmpty()
             for (h in hits) {
                 val u = h.url
-                if (!isAdUrl(u)) add(u, serverName(frame, 0), if (u.contains(".m3u8")) "HLS" else "MP4", u.contains(".m3u8"), frame)
+                add(u, serverName(frame, 0), if (u.contains(".m3u8")) "HLS" else "MP4", u.contains(".m3u8"), frame)
             }
             if (out.isNotEmpty()) return rankStreams(out)
         }
-        // 5. generic watch-page capture (short): whatever the page and its
-        // subframes request without interaction.
-        val found = withTimeoutOrNull(30_000) {
-            runCatching {
-                HikariNet.resolveWithWebView(pageUrl, capture, timeoutMs = 27_000)
-            }.getOrDefault(emptyList())
-        }.orEmpty().map { it.url }.distinct()
-        for (u in found) {
-            if (!isAdUrl(u)) add(u, "Server", if (u.contains(".m3u8")) "HLS" else "MP4", u.contains(".m3u8"), pageUrl)
-        }
-        if (out.isNotEmpty()) return rankStreams(out)
-        // 6. rendered page LAST: JS-injected players surface here; the DOM
-        // <video> holds the feature URL even while a preroll plays.
-        val renderedNew = withTimeoutOrNull(25_000) {
-            runCatching { HikariNet.getStringRendered(pageUrl, 22_000) }.getOrNull()
-        }
-        if (!renderedNew.isNullOrBlank()) {
-            for (u in collectMediaUrls(renderedNew)) {
-                if (!isAdUrl(u)) add(u, "Direct", if (u.contains(".m3u8")) "HLS" else "MP4", u.contains(".m3u8"), pageUrl)
-            }
-            var j = tried.size
-            for (src in collectIframes(renderedNew)) {
-                val iframeUrl = resolveUrl(src, pageUrl) ?: continue
-                if (!tried.add(iframeUrl)) continue
-                for (hit in resolveRendered(iframeUrl)) {
-                    add(hit.url, serverName(iframeUrl, j++), hit.label, hit.isM3u8, iframeUrl)
-                }
-            }
-            if (out.isNotEmpty()) return rankStreams(out)
-        }
-        // 7. never return nothing: hand the watch page to the external
-        // browser, where the viewer can pass the file host's challenge.
-        return listOf(HikariStream(name = "Browser • Watch on site", url = pageUrl, externalUrl = true))
+
+        // 5. Return emptyList() instead of returning a fake externalUrl entry so Hikari's
+        // built-in HeadlessCapture sniffer (with full iframe + ad-block + header support) runs.
+        return emptyList()
     }
 
     private data class Hit(val url: String, val label: String, val isM3u8: Boolean)
 
-    /** All iframe embeds except captchas/challenge frames. */
+    /** All iframe embeds except captchas/challenge frames (handles single/double quotes and lazy attrs). */
     private fun collectIframes(html: String): List<String> {
         val out = LinkedHashSet<String>()
-        Regex("""<iframe[^>]*src="([^"]+)"""").findAll(html).forEach {
-            val s = it.groupValues[1].trim().replace("&amp;", "&")
-            if (s.isBlank() || s.startsWith("about:") || s.startsWith("javascript:")) return@forEach
-            val l = s.lowercase()
-            if ("challenge-platform" in l || "turnstile" in l || "recaptcha" in l || "captcha" in l) return@forEach
-            out += s
-        }
+        Regex("""<iframe[^>]+(?:src|data-src|data-lazy-src|data-url)\s*=\s*["']([^"']+)["']""", RegexOption.IGNORE_CASE)
+            .findAll(html).forEach {
+                val s = it.groupValues[1].trim().replace("&amp;", "&")
+                if (s.isBlank() || s.startsWith("about:", true) || s.startsWith("javascript:", true)) return@forEach
+                val l = s.lowercase()
+                if ("challenge-platform" in l || "turnstile" in l || "recaptcha" in l || "hcaptcha" in l || "captcha" in l) return@forEach
+                out += s
+            }
         return out.toList()
     }
 
     private fun resolveUrl(src: String, pageUrl: String): String? {
-        if (src.startsWith("http")) return src
-        if (src.startsWith("//")) return "https:$src"
-        if (src.startsWith("/")) return BASE + src
-        return null
+        val s = src.trim()
+        if (s.isBlank()) return null
+        if (s.startsWith("http://", true) || s.startsWith("https://", true)) return s
+        if (s.startsWith("//")) return "https:$s"
+        if (s.startsWith("/")) return BASE + s
+        return runCatching { URI(pageUrl).resolve(s).toString() }.getOrNull()
     }
 
     private fun hostOf(url: String): String =
-        runCatching { java.net.URL(url).host.lowercase() }.getOrDefault("")
+        runCatching { URI(url).host?.lowercase() ?: "" }.getOrDefault("")
 
     private fun serverName(url: String, index: Int): String {
         val h = hostOf(url)
@@ -336,7 +300,6 @@ class ArchiveBateProvider : HikariProvider {
             "streamtape" in h -> "Streamtape"
             "voe" in h -> "Voe"
             "filemoon" in h -> "Filemoon"
-            "mixdrop" in h -> "Mixdrop"
             "mp4upload" in h -> "Mp4Upload"
             "abstream" in h -> "Abstream"
             index >= 0 -> "Server ${index + 1}"
@@ -356,9 +319,10 @@ class ArchiveBateProvider : HikariProvider {
             }
         }
         val withRef = pageHeaders + mapOf("Referer" to pageUrl)
-        val static = runCatching { HikariNet.getStringSmart(iframeUrl, withRef) }.getOrNull()
+        val static = withTimeoutOrNull(8_000) {
+            runCatching { HikariNet.getStringSmart(iframeUrl, withRef) }.getOrNull()
+        }
         if (static != null) {
-            // MixDrop-family packed player (MDCore): direct file, no playback needed.
             if ("MDCore" in static) {
                 val w = unpackMixdrop(static)?.let {
                     Regex("""MDCore\.wurl\s*=\s*"([^"]+)"""").find(it)?.groupValues?.get(1)
@@ -372,13 +336,11 @@ class ArchiveBateProvider : HikariProvider {
             if (urls.isNotEmpty()) {
                 return urls.map { Hit(it, if (it.contains(".m3u8")) "HLS" else "MP4", it.contains(".m3u8")) }
             }
-            if ("dood" in host || "playmogo" in host || "abstream" in host) {
+            if ("dood" in host || "playmogo" in host || "abstream" in host || "dsvplay" in host) {
                 val via = resolveDoodStatic(static, iframeUrl)
                 if (via != null) return listOf(Hit(via, "MP4", false))
             }
         }
-        // NOTE: rendered-DOM parsing lives at the getStreams call site (last
-        // resort) so the common path never pays its cost.
         return emptyList()
     }
 
@@ -387,7 +349,7 @@ class ArchiveBateProvider : HikariProvider {
         val meta = runCatching {
             HikariNet.getStringSmart(
                 "https://www.dailymotion.com/player/metadata/video/$id",
-                mapOf("Accept" to "application/json"),
+                mapOf("Accept" to "application/json", "Referer" to referer),
             )
         }.getOrNull() ?: return emptyList()
         val obj = runCatching { JSONObject(meta) }.getOrNull() ?: return emptyList()
@@ -408,23 +370,17 @@ class ArchiveBateProvider : HikariProvider {
         )
     }
 
-    /** Rendered iframe DOM (JS-executed player): the <video> element holds the
-     * feature URL even while a preroll ad plays. Last resort only. */
-    private suspend fun resolveRendered(iframeUrl: String): List<Hit> {
-        val rendered = runCatching { HikariNet.getStringRendered(iframeUrl, 25_000) }.getOrNull()
-        if (rendered.isNullOrBlank()) return emptyList()
-        return collectMediaUrls(rendered).filterNot(::isAdUrl)
-            .map { Hit(it, if (it.contains(".m3u8")) "HLS" else "MP4", it.contains(".m3u8")) }
-    }
-
     /** DoodStream static flow: /pass_md5/<token> answers with the file URL. Null when captcha-walled. */
     private suspend fun resolveDoodStatic(embedHtml: String, iframeUrl: String): String? {
         val token = Regex("""["']/pass_md5/([^"']+)""").find(embedHtml)?.groupValues?.get(1) ?: return null
-        val base = iframeUrl.substringBefore("/e/")
-        val ans = runCatching {
-            HikariNet.getStringSmart("$base/pass_md5/$token", pageHeaders + mapOf("Referer" to iframeUrl))
-        }.getOrNull() ?: return null
-        return Regex("""https?://[^"'\s<>\\]+\.mp4[^"'\s<>\\]*""").find(ans)?.value?.replace("\\/", "/")
+        val base = runCatching { URI(iframeUrl).let { "${it.scheme}://${it.authority}" } }.getOrNull()
+            ?: iframeUrl.substringBefore("/e/")
+        val ans = withTimeoutOrNull(6_000) {
+            runCatching {
+                HikariNet.getStringSmart("$base/pass_md5/$token", pageHeaders + mapOf("Referer" to iframeUrl))
+            }.getOrNull()
+        } ?: return null
+        return Regex("""https?://[^"'\s<>\\]+\.(?:mp4|m3u8)[^"'\s<>\\]*""").find(ans)?.value?.replace("\\/", "/")
     }
 
     /** Unpack the Dean-Edwards-style packer in MixDrop-family embeds. Null when absent. */
@@ -433,7 +389,6 @@ class ArchiveBateProvider : HikariProvider {
             val anchor = "return p}('"
             val a = html.indexOf(anchor)
             if (a < 0) return null
-            // anchor includes the payload's opening quote; scan from the quote itself.
             var p = a + anchor.length - 1
             fun scanStr(from: Int): Pair<String, Int>? {
                 if (from >= html.length) return null
@@ -528,29 +483,16 @@ class ArchiveBateProvider : HikariProvider {
         return AD_MARKERS.any { it in u }
     }
 
-    /**
-     * Drop ad/preroll URLs from WebView captures. If every captured URL looks
-     * like an ad (feature request never fired), keep the list as-is so the
-     * previous behavior is preserved instead of returning nothing.
-     */
-    private fun pickFeatureUrls(urls: List<String>): List<String> {
-        if (urls.isEmpty()) return emptyList()
-        val content = urls.filterNot(::isAdUrl)
-        return if (content.isNotEmpty()) content else urls
-    }
-
-    /**
-     * Order streams so the feature wins over any leftover preroll: probe real
-     * durations (HLS playlists summed, MP4 moov parsed over a ranged fetch),
-     * known-long first, unknown middle, known-short last.
-     */
+    /** Order streams so the feature wins over any leftover preroll. */
     private suspend fun rankStreams(streams: List<HikariStream>): List<HikariStream> {
         if (streams.size <= 1) return streams
         val scored = streams.take(4).map { s ->
-            val d = runCatching {
-                if (s.isM3u8) probeHlsDuration(s.url, 0)
-                else probeMp4Duration(s.url, s.headers["Referer"] ?: "")
-            }.getOrDefault(-1.0)
+            val d = withTimeoutOrNull(5_000) {
+                runCatching {
+                    if (s.isM3u8) probeHlsDuration(s.url, 0)
+                    else probeMp4Duration(s.url, s.headers["Referer"] ?: "")
+                }.getOrDefault(-1.0)
+            } ?: -1.0
             s to d
         }
         val ordered = scored.sortedWith(compareBy({ bucket(it.second) }, { -(it.second) })).map { it.first }
@@ -575,7 +517,6 @@ class ArchiveBateProvider : HikariProvider {
             }
         }
         if (count > 0) return sum
-        // master playlist: follow the first variant
         if ("#EXT-X-STREAM-INF" in txt) {
             val lines = txt.lines().map { it.trim() }
             for (i in lines.indices) {
@@ -583,16 +524,14 @@ class ArchiveBateProvider : HikariProvider {
                     !lines[i + 1].startsWith("#") && lines[i + 1].isNotBlank()
                 ) {
                     val variant = runCatching {
-                        java.net.URL(java.net.URL(url), lines[i + 1]).toString()
+                        URI(url).resolve(lines[i + 1]).toString()
                     }.getOrNull() ?: return -1.0
                     return probeHlsDuration(variant, depth + 1)
                 }
             }
             val uri = Regex("""URI="([^"]+)"""").find(txt)?.groupValues?.get(1)
             if (uri != null) {
-                val variant = runCatching {
-                    java.net.URL(java.net.URL(url), uri).toString()
-                }.getOrNull() ?: return -1.0
+                val variant = runCatching { URI(url).resolve(uri).toString() }.getOrNull() ?: return -1.0
                 return probeHlsDuration(variant, depth + 1)
             }
         }
@@ -607,8 +546,8 @@ class ArchiveBateProvider : HikariProvider {
     private fun rangeGet(url: String, referer: String, from: Long, to: Long): ByteArray? {
         return try {
             val c = java.net.URL(url).openConnection() as HttpURLConnection
-            c.connectTimeout = 10_000
-            c.readTimeout = 12_000
+            c.connectTimeout = 6_000
+            c.readTimeout = 6_000
             c.setRequestProperty("Range", "bytes=$from-$to")
             c.setRequestProperty("Referer", referer)
             c.setRequestProperty("User-Agent", HikariNet.browserHeaders.getValue("User-Agent"))
@@ -699,13 +638,6 @@ class ArchiveBateProvider : HikariProvider {
 
     private data class Landing(val url: String, val code: Int, val contentType: String, val disposition: String)
 
-    /**
-     * Walk the site's own Download button to a playable file. The watch page
-     * links `/u/watch/<id>/download`, which redirects (302) to the file
-     * host's download page; that page pre-renders a direct file link. Only
-     * landings that really are files are returned — captcha gates are dropped
-     * (the external-browser fallback covers those instead).
-     */
     private suspend fun resolveDownloadChain(html: String, pageUrl: String, media: HikariMedia): List<String> {
         val out = ArrayList<String>()
         var dl: String? = Regex("""href="([^"]*?/download[^"]*)"""", RegexOption.IGNORE_CASE)
@@ -713,7 +645,10 @@ class ArchiveBateProvider : HikariProvider {
             .map { it.groupValues[1].replace("&amp;", "&").trim() }
             .firstOrNull { it.isNotBlank() && !it.startsWith("#") && !it.startsWith("javascript:", ignoreCase = true) }
             ?.let { resolveUrl(it, pageUrl) }
-        if (dl == null && media.id.startsWith("u/watch/")) dl = "$BASE/${media.id}/download"
+        val cleanId = media.id.trim().trimStart('/')
+        if (dl == null && (cleanId.startsWith("u/watch/") || "/u/watch/" in pageUrl)) {
+            dl = pageUrl.trimEnd('/') + "/download"
+        }
         if (dl == null) return emptyList()
         val landing = resolveHeadersOnly(dl, pageUrl) ?: return emptyList()
         if (isMediaLanding(landing.url, landing.contentType, landing.disposition)) {
@@ -722,9 +657,11 @@ class ArchiveBateProvider : HikariProvider {
         if (landing.code in 200..299 &&
             (landing.contentType.contains("html", ignoreCase = true) || landing.contentType.isBlank())
         ) {
-            val d = runCatching {
-                HikariNet.getStringSmart(landing.url, pageHeaders + mapOf("Referer" to pageUrl))
-            }.getOrNull()
+            val d = withTimeoutOrNull(6_000) {
+                runCatching {
+                    HikariNet.getStringSmart(landing.url, pageHeaders + mapOf("Referer" to pageUrl))
+                }.getOrNull()
+            }
             if (!d.isNullOrBlank()) {
                 out += collectMediaUrls(d).filterNot(::isAdUrl)
                 redirectTarget(d, landing.url)?.let { rt ->
@@ -738,20 +675,15 @@ class ArchiveBateProvider : HikariProvider {
         return out.distinct()
     }
 
-    /**
-     * Header-only redirect walk (manual `Location` following, never reads a
-     * response body), so a landing directly on a video file cannot OOM us.
-     * Returns the final URL plus its status/headers, or null on any failure.
-     */
     private suspend fun resolveHeadersOnly(startUrl: String, referer: String): Landing? {
         var cur = startUrl
         var hops = 0
-        while (hops++ < 6) {
+        while (hops++ < 4) {
             val conn = runCatching {
                 (java.net.URL(cur).openConnection() as HttpURLConnection).apply {
                     instanceFollowRedirects = false
-                    connectTimeout = 12_000
-                    readTimeout = 12_000
+                    connectTimeout = 5_000
+                    readTimeout = 5_000
                     setRequestProperty("Range", "bytes=0-0")
                     setRequestProperty("Referer", referer)
                     setRequestProperty("User-Agent", HikariNet.browserHeaders.getValue("User-Agent"))
@@ -766,7 +698,7 @@ class ArchiveBateProvider : HikariProvider {
                         it.key?.equals("Location", ignoreCase = true) == true
                     }?.value?.firstOrNull()?.trim()
                     if (loc.isNullOrBlank()) return Landing(cur, code, "", "")
-                    val next = runCatching { java.net.URL(java.net.URL(cur), loc).toString() }.getOrDefault(loc)
+                    val next = runCatching { URI(cur).resolve(loc).toString() }.getOrDefault(loc)
                     if (next == cur) return Landing(cur, code, "", "")
                     cur = next
                     continue
@@ -787,7 +719,6 @@ class ArchiveBateProvider : HikariProvider {
         return Landing(cur, 0, "", "")
     }
 
-    /** True when a redirect landing is the video file itself (not an HTML gate). */
     private fun isMediaLanding(url: String, contentType: String, disposition: String): Boolean {
         val ct = contentType.lowercase().substringBefore(";").trim()
         if (ct.startsWith("video/") || ct == "application/octet-stream" || ct == "binary/octet-stream") return true
@@ -799,7 +730,6 @@ class ArchiveBateProvider : HikariProvider {
         return false
     }
 
-    /** Meta-refresh / JS redirect targets on interstitial pages (relative resolved). */
     private fun redirectTarget(html: String, base: String): String? {
         Regex(
             """<meta[^>]*http-equiv=["']?refresh["']?[^>]*content=["']?\d+\s*;\s*url=([^"'>\s]+)""",
@@ -822,7 +752,7 @@ class ArchiveBateProvider : HikariProvider {
         val t = u.trim().replace("&amp;", "&")
         if (t.isBlank() || t.startsWith("#") || t.startsWith("javascript:", ignoreCase = true)) return null
         if (t.startsWith("http")) return t
-        return runCatching { java.net.URL(java.net.URL(base), t).toString() }.getOrNull()
+        return runCatching { URI(base).resolve(t).toString() }.getOrNull()
     }
 
     // ------------------------------------------------------------------
@@ -865,7 +795,6 @@ class ArchiveBateProvider : HikariProvider {
     /** Generic Livewire/SSR grid: any watch/video link with nearby art. */
     private fun parseGeneric(html: String): List<HikariMedia> {
         if (html.isBlank()) return emptyList()
-        // Prefer community parser when those cards exist.
         if (html.contains("community-video-card")) return parseCommunity(html)
         val out = LinkedHashMap<String, HikariMedia>()
         val re = Regex("""<a[^>]*href="([^"]*(?:/u/watch/\d+|/watch/\d+|/video/[^"]*|/play/[^"]*)[^"]*)"[^>]*>""")
@@ -874,10 +803,12 @@ class ArchiveBateProvider : HikariProvider {
             if (href.contains("/community/videos")) continue
             val idNum = Regex("""/(?:u/watch|watch)/(\d+)""").find(href)?.groupValues?.get(1)
             val key = when {
-                href.startsWith("http") -> href.substringAfter("archivebate.com/").substringBefore("?")
+                href.startsWith("http", true) ->
+                    runCatching { URI(href).path?.trimStart('/') }.getOrNull()?.takeIf { it.isNotBlank() }
+                        ?: href.substringAfter("://").substringAfter("/").substringBefore("?")
                 href.startsWith("/") -> href.substring(1).substringBefore("?")
                 else -> href.substringBefore("?")
-            }
+            }.trimStart('/')
             if (key.isBlank()) continue
             val start = html.indexOf(m.value)
             val chunk = html.substring(start, minOf(start + 6000, html.length))
